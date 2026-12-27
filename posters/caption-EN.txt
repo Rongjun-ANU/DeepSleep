@@ -1,0 +1,14 @@
+What if you slept through the first three years of a four-year PhD and only started work in year four?
+
+In the DeepSleep model, you’d still produce 64.39% of your full-time classmate’s four-year total. Sleep through the first four years of a five-year PhD and you’d still reach 63.64%.
+
+Here’s why. Suppose you have the same fixed skill, you both get each new AI tool immediately, and productivity grows as eᵗ, with t in years. You match your classmate’s output in the final year. The question is how much of their total comes from that one year.
+
+The DeepSleep function 𝒮(x) gives that share. For any whole number of years x ≥ 2, it stays above 1 − 1/e. That guarantees at least 63.21%, however long the program lasts.
+
+What happens when your classmate gets better at research while you sleep? That’s where the rest of the paper begins.
+
+The DeepSleep Theorem · Theorem 1.1
+Rongjun Huang · Lean 4 proof completed on 27 December 2026
+Try the experiment at https://rongjun-anu.github.io/DeepSleep/
+#DeepSleepTheorem #AI4Math

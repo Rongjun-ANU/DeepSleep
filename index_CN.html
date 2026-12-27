@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大睡觉定理 · Rongjun Huang</title>
+<meta name="description" content="只做博士最后一年的研究，能完成多少工作？在能力相同且固定、生产率按指数增长的基准模型下，答案是至少 63.21%。试试改变学制和学习速度。">
+<meta name="author" content="Rongjun Huang">
+<link rel="canonical" href="https://rongjun-anu.github.io/DeepSleep/index_CN.html">
+<link rel="alternate" hreflang="en" href="https://rongjun-anu.github.io/DeepSleep/">
+<link rel="alternate" hreflang="zh-Hans" href="https://rongjun-anu.github.io/DeepSleep/index_CN.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rongjun-anu.github.io/DeepSleep/index_CN.html">
+<meta property="og:title" content="大睡觉定理 · Rongjun Huang">
+<meta property="og:description" content="只做博士最后一年的研究，能完成多少工作？在能力相同且固定、生产率按指数增长的基准模型下，答案是至少 63.21%。试试改变学制和学习速度。">
+<meta property="og:image" content="https://rongjun-anu.github.io/DeepSleep/posters/source/night-to-dawn.png">
+<meta property="og:image:alt" content="博士生伏案而睡，远处的天文台迎来日出。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="web/style.css">
+<script src="web/model.js" defer></script>
+<script src="web/guide.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="mark" href="#top" aria-label="DeepSleep"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><path d="M5 25 Q26 25 30 9 A15 15 0 0 1 5 25" fill="#eeb883"/></svg>DeepSleep</a>
+  <nav><a href="#upgrades">技术进步</a><a href="#experience">能力</a><a href="#training">训练</a><a href="paper/DeepSleep_CN.pdf">论文 ↗</a><a class="lang" href="index.html">English</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="kicker">一个数学思想实验 &nbsp; / &nbsp; Rongjun Huang</div>
+    <h1><em>大睡觉</em>定理</h1>
+    <p class="subtitle">指数技术进步下的科研产出、人类学习与最优时间分配</p>
+    <p>两名博士生同时入学，一人从第一天起做研究，另一人一直睡到最后一年才开工。若两人能力相同且恒定，AI 辅助下的生产率均为 <i>e<sup>t</sup></i>，那么无论学制多长，只做最后一年也能完成全程投入者<b>至少 63.21%</b> 的工作。</p>
+    <div class="guarantee" aria-hidden="true"><span class="kicker">末年保证占比</span><strong>63.21%</strong><i>1 − e<sup>−1</sup></i></div>
+  </section>
+  <section class="experiment" aria-label="末段产出占比">
+    <div class="display">
+      <div class="over" id="shareLabel"><span class="script-s">𝒮</span>(4) · 最后一年 · 能力相同</div>
+      <div class="reading" id="percent" aria-live="polite">64.39%</div>
+      <div id="caption"></div>
+      <svg id="plot" viewBox="0 0 560 224" role="img" aria-labelledby="caption"></svg>
+      <div class="legend"><span>前期工作</span><span>最后冲刺</span><span>时间（年）→</span></div>
+    </div>
+    <div class="controls">
+      <div class="row"><h2>改变假设</h2><button id="reset">重置 ↺</button></div>
+      <label for="years"><span>学制 <i>x</i></span><output id="yearsOut" for="years"></output></label>
+      <input id="years" type="range" min="2" max="12" step="1" value="4">
+      <label for="sprint"><span>冲刺时间 <i>k</i></span><output id="sprintOut" for="sprint"></output></label>
+      <input id="sprint" type="range" min="0.25" max="4" step="0.25" value="1">
+      <label for="growth"><span>AI 增长率 <i>r</i></span><output id="growthOut" for="growth"></output></label>
+      <input id="growth" type="range" min="0.05" max="2" step="0.05" value="1">
+      <label for="discount"><span>前沿折现率 <i>λ</i></span><output id="discountOut" for="discount"></output></label>
+      <input id="discount" type="range" min="0" max="2.5" step="0.05" value="0">
+      <div class="buttons"><button id="five">五年制算例</button><button id="balance">折现抵消增长</button><button id="early">早期工作占优</button></div>
+    </div>
+  </section>
+  <div class="metrics">
+    <div>净增长率 <i>r − λ</i><strong id="net"></strong></div>
+    <div><span id="limitLabel"><span class="script-s">𝒮</span>(x) 的下界</span><strong id="limit"></strong></div>
+    <div>追平所需的能力比 <i>β / α</i><strong id="tie"></strong></div>
+  </div>
+  <p class="result" id="insight"></p>
+  <section class="chapter">
+    <article>
+      <div class="kicker">01 &nbsp; / &nbsp; 原始问题</div>
+      <h2>为什么至少能完成 63.21%？</h2>
+      <p>学制 <i>x</i> 取不小于 2 的整数，单位为年。我们把最后一年的产出占比称为<b>大睡觉函数</b> <i><span class="script-s">𝒮</span>(x)</i>。若生产率为 <i>e<sup>t</sup></i>，每年的产出就是上一年的 <i>e</i> 倍。改变共同的入学时间，两人的总产出会乘上同一个因子。</p>
+      <div class="equation"><i><span class="script-s">𝒮</span>(x)</i> = <span class="frac"><span>1 − e<sup>−1</sup></span><span>1 − e<sup>−x</sup></span></span> &gt; 1 − e<sup>−1</sup></div>
+      <p>分母随学制增长而趋近于 1，却始终小于 1。最后一年的占比从四年制的 <b>64.39%</b> 降至五年制的 <b>63.64%</b>，并从上方趋近 1 − <i>e</i><sup>−1</sup> ≈ 63.21%。这是对所有学制都成立的最大下界。全程投入者的总产出仍然更高。</p>
+      <p>若冲刺者的固定能力是全勤者的两倍，占比也翻倍。按原始四年制算例，冲刺者的总产出可达全勤者的 128.78%。</p>
+    </article>
+    <aside>
+      <div class="row"><h3>延长学制</h3><button id="play" aria-pressed="false">播放 ▷</button></div>
+      <div class="film"><img id="animation" alt="𝒮(5) 约为 63.64%。学制从两年延长到十二年，最后一年的占比从上方趋近 63.21%。" src="web/poster.png"></div>
+      <p class="note">动画中冲刺期固定为一年，AI 增长率为每年 1，折现率为零。虚线表示极限占比。</p>
+    </aside>
+  </section>
+  <section class="chapter" id="upgrades">
+    <article>
+      <div class="kicker">02 &nbsp; / &nbsp; 不均匀的技术进步</div>
+      <h2>如果 AI 进步时快时慢呢？</h2>
+      <p>两人能力相同且固定。若从任意时刻起，经过 <i>k</i> 年，共享生产率 <i>P</i> 都至少达到当时的 <i>G</i> 倍（<i>G</i> &gt; 1），那么即使增长不均匀，最后 <i>k</i> 年的产出占比也大于 <b>1 − 1/<i>G</i></b>。</p>
+      <div class="equation">P(t + k) ≥ G P(t)</div>
+      <p>取 <i>k</i> = 1、<i>G</i> = <i>e</i>。把最后一年之前的每个时刻与一年后的时刻逐一配对。最后一年之前的产出占比小于 1/<i>e</i>，最后一年依然<b>至少能完成 63.21%</b> 的工作。</p>
+      <p class="note">本例沿用上方学制，折现率为零。在 <i>e<sup>t</sup></i> 的基础上，两人都能用上一项升级。升级倍数在三个月内从 1 线性升至设定值，此后保持不变。</p>
+      <details><summary>只看最后一年够吗？</summary>
+        <p class="note">设前三年生产率均为 1，最后一年变为 <i>1 + (e − 1)(t − 3)³</i>。虽有 <i>P(4) / P(3) = e</i>，但此前的年份不满足增长条件。末年产出仅占总量的 <b>32.27%</b>。</p>
+      </details>
+    </article>
+    <aside>
+      <div class="row"><h3>调整升级时间</h3><button id="late">末年升级</button></div>
+      <label for="upgrade"><span>升级起点</span><output id="upgradeOut" for="upgrade"></output></label>
+      <input id="upgrade" type="range" min="0" max="3.75" step="0.25" value="3">
+      <label for="boost"><span>升级倍数</span><output id="boostOut" for="boost"></output></label>
+      <input id="boost" type="range" min="1" max="5" step="0.25" value="2">
+      <div class="darkplot">
+        <svg id="uneven" viewBox="0 0 560 224" role="img" aria-labelledby="upgradeRead"></svg>
+        <div class="legend"><span>前期工作</span><span>最后一年</span><span>年 →</span></div>
+      </div>
+      <p id="upgradeRead" aria-live="polite"></p>
+    </aside>
+  </section>
+  <section class="chapter" id="experience">
+    <article>
+      <div class="kicker">03 &nbsp; / &nbsp; 边做边学</div>
+      <h2>前几年的投入换来了什么？</h2>
+      <p>早期研究积累的经验，能让人更有效地使用后期的先进工具。设两人的能力都随实际工作年限 <i>ℓ</i> 增长。比较两条起始斜率同为 <i>g</i> 的学习曲线。</p>
+      <p><b class="bounded">有上限</b> &nbsp; <i>u(ℓ) = 2 − e<sup>−gℓ</sup></i><br><b class="linear">线性增长</b> &nbsp; <i>u(ℓ) = 1 + gℓ</i></p>
+      <p>若冲刺时长固定、工具按正指数增长且能力不退化，那么对任意正且非递减的能力曲线，<b>长期占比为正当且仅当能力有上限</b>。即使能力只按对数增长，只要没有上限，冲刺者的占比最终也会趋于零。</p>
+      <p class="note">本例单独设置年限，取年增长率 <i>r</i> = 1、冲刺期 <i>k</i> = 1 年，无折现、无衰退。四年制下，线性学习斜率为 0.5 时占比为 32.76%。若休眠期间能力每年按 0.2 的速率衰退，占比会降到 17.98%。</p>
+    </article>
+    <aside>
+      <div class="row"><h3>最后一年的占比</h3><button id="long">40 年</button></div>
+      <label for="horizon"><span>总时长</span><output id="horizonOut" for="horizon"></output></label>
+      <input id="horizon" type="range" min="2" max="40" step="1" value="4">
+      <label for="skill"><span>起始学习斜率 <i>g</i></span><output id="skillOut" for="skill"></output></label>
+      <input id="skill" type="range" min="0.05" max="1.5" step="0.05" value="0.5">
+      <svg id="skills" viewBox="0 0 450 202" role="img" aria-labelledby="skilltable"></svg>
+      <div class="note timeline">总时长（年）→</div>
+      <table id="skilltable" aria-live="polite">
+        <thead><tr><th>能力</th><th id="skillYear"></th><th>极限</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="bounded">有上限</th><td id="boundedShare"></td><td id="boundedLimit"></td></tr>
+          <tr><th scope="row" class="linear">线性增长</th><td id="linearShare"></td><td>0%</td></tr>
+        </tbody>
+      </table>
+    </aside>
+  </section>
+  <section class="chapter" id="training">
+    <article>
+      <div class="kicker">04 &nbsp; / &nbsp; 最优时间分配</div>
+      <h2>要不要先训练再产出？</h2>
+      <p>专门训练期间没有产出，能力增长率为 <i>a</i>。做研究时既有产出，能力又以速率 <i>b</i> 增长。两者均以每年增加多少初始能力为单位。能力线性累积，不会遗忘。</p>
+      <p>每一刻都可以自由分配训练和研究时间，切换次数不限。最优策略是直接开始工作，或先全时训练再转入全时工作。忽略零测集上的差异，最优策略唯一。先训练有利的充要条件为</p>
+      <div class="equation">a − b &gt; <span class="frac"><span>s</span><span>e<sup>sx</sup> − 1</span></span></div>
+      <p>其中 <i>s = r − λ</i>。当 <i>s</i> 为零时，阈值为 1/<i>x</i>。学习速率之差等于阈值时，立即产出。此处沿用上方的学制和净增长率，产出时长由模型决定。</p>
+      <h3>四年制算例</h3>
+      <div class="buttons"><button id="fixed">工作时能力不变</button><button id="half">边做边学速度减半</button><button id="equal">两种速率相等</button><button id="fast">学得快，价值递减</button><button id="slow">学得慢，价值递增</button></div>
+    </article>
+    <aside class="optimizer">
+      <label for="learn"><span>训练学习速率 <i>a</i></span><output id="learnOut" for="learn"></output></label>
+      <input id="learn" type="range" min="0" max="1.5" step="0.01" value="0.5">
+      <label for="work"><span>工作学习速率 <i>b</i></span><output id="workOut" for="work"></output></label>
+      <input id="work" type="range" min="0" max="1.5" step="0.01" value="0">
+      <div class="row"><span>速率之差 <i>a − b</i></span><b id="difference"></b></div>
+      <div class="row"><span>临界值</span><b id="critical"></b></div>
+      <svg id="curve" viewBox="0 0 450 208" role="img" aria-labelledby="allocation"></svg>
+      <div class="row axis"><span>训练时长（年）</span><span>价值 / 立即工作价值</span></div>
+      <p id="allocation" aria-live="polite"></p>
+      <div class="bar"><div id="trainbar"></div></div>
+      <p id="compare"></p>
+    </aside>
+  </section>
+  <section class="chapter" id="schedule">
+    <article>
+      <div class="kicker">05 &nbsp; / &nbsp; 试试自己的分配方案</div>
+      <h2>混合安排能做得更好吗？</h2>
+      <p>将学制分为等长的四段，分别设定训练占比，剩余时间用于研究。试着把同样长的训练时间集中在前期、均匀分配，或与研究交替安排。</p>
+      <p id="scheduleContext"></p>
+      <div class="buttons"><button id="first">先训练</button><button id="even">均匀分配</button><button id="alternate">交替安排</button><button id="pure">全程工作</button></div>
+      <p class="note">所有方案都以按所选速率 <i>b</i> 边做边学、从第一天就开始产出为基准。定理适用于所有可测的时间分配方案，四个滑块只展示其中一类。</p>
+    </article>
+    <aside class="plan">
+      <h3>各时段训练占比</h3>
+      <label for="part1"><span id="span1">第 1 段</span><output id="part1Out" for="part1"></output></label>
+      <input id="part1" type="range" min="0" max="100" step="1" value="100">
+      <label for="part2"><span id="span2">第 2 段</span><output id="part2Out" for="part2"></output></label>
+      <input id="part2" type="range" min="0" max="100" step="1" value="0">
+      <label for="part3"><span id="span3">第 3 段</span><output id="part3Out" for="part3"></output></label>
+      <input id="part3" type="range" min="0" max="100" step="1" value="100">
+      <label for="part4"><span id="span4">第 4 段</span><output id="part4Out" for="part4"></output></label>
+      <input id="part4" type="range" min="0" max="100" step="1" value="0">
+      <div class="row"><span>你的方案</span><strong id="yourValue"></strong></div>
+      <div class="bar possible"><div id="yourBar"></div></div>
+      <div class="row"><span>最优方案</span><strong id="bestValue"></strong></div>
+      <div class="bar"></div>
+      <p id="planResult" aria-live="polite"></p>
+    </aside>
+  </section>
+  <section class="chapter last">
+    <article>
+      <div class="kicker">解读</div>
+      <h2>模型能告诉我们什么？</h2>
+      <p>思想实验假设各时段的工作可以相加，速率均为示例。望远镜排期、同行评审、假设被推翻和学位考核都可能改变决策。</p>
+      <a class="paper" href="paper/DeepSleep_CN.pdf">阅读论文工作稿 ↗</a>
+    </article>
+    <aside>
+      <h3>延伸阅读</h3>
+      <p>Egghe（2010）用同一指数公式研究近期文献的占比。von Weizsäcker（1967）研究技术进步下的教育安排，并提出把工作经验纳入模型。</p>
+      <div class="buttons">
+        <a href="REFERENCES.md">文献与假设 ↗</a><a href="lean/README.md">Lean 证明范围 ↗</a>
+        <a href="posters/DeepSleep-ZH-feed.png">定理海报 ↗</a>
+        <a href="https://github.com/Rongjun-ANU/DeepSleep">GitHub ↗</a>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer><span>Rongjun Huang &nbsp; · &nbsp; 工作稿<br>Lean 形式化证明于 <time datetime="2026-12-27">2026 年 12 月 27 日</time>完成</span><a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>

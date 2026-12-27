@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the working paper by Rongjun Huang and identify the version you used."
+title: "The DeepSleep Theorem: Research Productivity, Human Learning and Optimal Time Allocation under Exponential Technological Progress"
+type: software
+repository-code: "https://github.com/Rongjun-ANU/DeepSleep"
+url: "https://rongjun-anu.github.io/DeepSleep/"
+authors:
+  - family-names: Huang
+    given-names: Rongjun
+preferred-citation:
+  type: unpublished
+  url: "https://rongjun-anu.github.io/DeepSleep/paper/phd_deep_sleep_law.pdf"
+  title: "The DeepSleep Theorem: Research Productivity, Human Learning and Optimal Time Allocation under Exponential Technological Progress"
+  authors:
+    - family-names: Huang
+      given-names: Rongjun
+  year: 2026
+  month: 12
+  notes: "Revised working draft. Lean proof completed on 27 December 2026."

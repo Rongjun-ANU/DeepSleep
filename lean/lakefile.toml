@@ -1,0 +1,11 @@
+name = "DeepSleep"
+version = "0.2.0"
+defaultTargets = ["DeepSleep"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "DeepSleep"

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The DeepSleep Theorem · Rongjun Huang</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sky:#061c34;--cream:#fff2d8;--gold:#ffbf51;--paper:#fff3d9;--ink:#092847;--teal:#086065}
+html,body{width:1080px;overflow:hidden;background:var(--sky);color:var(--cream);font-family:"Avenir Next","Helvetica Neue","PingFang SC","Hiragino Sans GB",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{height:1350px;--edge:64px}
+body.story{height:1920px;--edge:72px}
+#poster{width:100%;height:100%;position:relative;isolation:isolate;overflow:hidden}
+#poster>*{position:absolute}
+.picture{z-index:-2;left:0;top:450px;width:1080px;height:540px}
+.picture img{display:block;width:100%}
+.picture:after{content:"";position:absolute;top:0;left:0;right:0;height:76px;background:linear-gradient(var(--sky),transparent)}
+.stars{inset:0;z-index:-1}
+.star{position:absolute;width:var(--d);height:var(--d);border-radius:100%;background:#ffe0ac;opacity:var(--o)}
+.spark{position:absolute;background:var(--gold);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);width:var(--d);height:var(--d)}
+.mast{left:var(--edge);right:var(--edge);top:41px;display:flex;align-items:center;gap:25px;
+  font-size:25px;letter-spacing:4px;font-weight:600;color:#ffcf80;line-height:34px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:46px;height:40px}
+.line{flex:1;height:1.6px;background:#ffda9680}
+.cn .id{letter-spacing:3px}
+h1,.question,.answer{width:100%;text-align:center}
+h1{font-family:Baskerville,"Times New Roman",serif;top:94px;font-size:85px;letter-spacing:-3px;line-height:1.1;font-weight:600}
+.cn h1{font-family:"Songti SC","STSong",serif;font-weight:900;letter-spacing:12px;text-indent:12px;font-size:89px;top:90px}
+.question{font-size:36px;line-height:1.32;font-weight:500;letter-spacing:-.55px;top:207px;color:#ffefd9}
+.cn .question{font-size:40px;letter-spacing:1px;top:211px;font-weight:500}
+.answer{top:322px;display:flex;align-items:center;justify-content:center;gap:27px;color:var(--gold);height:195px}
+.atleast{font-family:Baskerville,"Times New Roman",serif;font-size:64px;line-height:.87;font-weight:400;font-style:italic;letter-spacing:-2px;text-align:right}
+.cn .atleast{font:800 67px/1.2 "Songti SC","STSong",serif;letter-spacing:2px;margin-top:12px}
+.number{font-family:"Avenir Next","Helvetica Neue",sans-serif;letter-spacing:-13px;font-weight:700;line-height:1;font-size:218px;margin-right:0.035em;font-variant-numeric:lining-nums proportional-nums}
+.percent{font-size:.72em;letter-spacing:-10px;padding-left:9px}
+.details{top:990px;bottom:0;width:100%;background:var(--paper);color:var(--ink);text-align:center}
+.hyp{font-size:34px;letter-spacing:-.45px;line-height:1.28;font-weight:500;padding-top:33px}
+.cn .hyp{font-size:35px;line-height:1.32;letter-spacing:.35px;padding-top:29px}
+.inline,.var{font-family:"STIX Two Text","Times New Roman",serif;font-style:italic;font-size:1.12em}
+sup{font-size:.64em;line-height:0}
+.formularow{position:absolute;left:0;right:0;top:144px;height:104px;display:flex;align-items:center;justify-content:center;gap:40px}
+.equation{display:flex;font-family:"STIX Two Text","Times New Roman",serif;align-items:center;font-size:58px;line-height:1;gap:16px}
+.equation i,.inline,.var{font-weight:400}
+.callig{width:.68em;height:.785em;vertical-align:-.027em;margin-right:.045em;fill:currentColor}
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-size:47px;gap:3px;min-width:156px}
+.frac span{display:block;width:100%;padding:0 7px}
+.frac span:first-child{border-bottom:3px solid var(--ink);padding-bottom:5px}
+.frac span:last-child{padding-top:5px}
+.range{font-size:33px;font-weight:500;line-height:1.18;text-align:left;padding:5px 0 5px 40px;border-left:1.6px solid #6c897c;color:var(--teal)}
+footer{position:absolute;bottom:0;left:var(--edge);right:var(--edge);height:82px;border-top:1.6px solid #76978c;display:flex;align-items:center;justify-content:space-between;font-size:26px;font-weight:500}
+.author{font:600 35px/1.2 Baskerville,Georgia,serif;letter-spacing:-.65px}
+.proof{display:flex;align-items:center;gap:11px;color:#11575c;font-weight:600}
+.cn .proof{letter-spacing:1px}
+.example{display:none}
+.story .mast{top:166px}
+.story h1{top:237px;font-size:84px}
+.story.cn h1{top:229px;font-size:95px}
+.story .question{top:363px;font-size:36px}
+.story.cn .question{font-size:43px;top:359px}
+.story .answer{top:500px}
+.story .picture{top:647px}
+.story .details{top:1187px}
+.story .hyp{padding-top:42px}
+.story .formularow{top:162px}
+.story .example{display:block;position:absolute;top:303px;left:var(--edge);right:var(--edge)}
+.story .example-title{display:flex;gap:22px;align-items:center;justify-content:center;text-transform:uppercase;color:var(--teal);font-size:26px;line-height:38px;letter-spacing:2px;font-weight:600}
+.example-title:before,.example-title:after{content:"";height:1px;background:#73958b;flex:1}
+.bar{margin-top:20px;width:100%;display:flex;height:56px;font-size:32px;font-weight:600;line-height:56px;letter-spacing:.4px}
+.early{background:#16496a;color:#fff7ea}
+.late{flex:1;background:#ffb545;color:#082c49}
+.story .example-key{display:flex;font-size:29px;font-weight:500;margin-top:7px}
+.story .example-key span:last-child{flex:1}
+.story footer{top:487px}
+</style>
+<main id="poster">
+  <div class="picture"><img src="night-to-dawn.png" alt=""></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="mast">
+    <div class="brand"><svg class="mark" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+      <ellipse cx="23" cy="20" rx="23" ry="8.2" transform="rotate(-33 23 20)" stroke="currentColor" stroke-width="1.65"/>
+      <path d="M23 4 Q24 18 36 20 Q24 21 23 36 Q22 22 10 20 Q22 18 23 4" fill="currentColor"/>
+      <circle cx="39" cy="6" r="3.8" fill="currentColor"/>
+    </svg>AI4MATH</div>
+    <div class="line"></div><div class="id"></div>
+  </div>
+  <h1></h1>
+  <p class="question"></p>
+  <div class="answer"><span class="atleast"></span><strong class="number">63.21<span class="percent">%</span></strong></div>
+  <section class="details">
+    <p class="hyp"></p>
+    <div class="formularow">
+      <div class="equation">
+        <span><svg class="callig" role="img" aria-label="𝒮" viewBox="20 -1450 1310 1510"><path transform="scale(1 -1)" d="M37 254Q37 372 127 465Q166 501 217.0 526.0Q268 551 315 551H328Q342 544 342 535Q342 524 335.0 514.5Q328 505 321.0 499.0Q314 493 299 481Q286 471 270.5 462.5Q255 454 249.0 448.5Q243 443 236 428Q219 386 219 342Q219 261 277.5 200.5Q336 140 422.5 108.0Q509 76 590 76Q694 76 785.5 108.0Q877 140 935.0 207.0Q993 274 993 379Q993 443 962.5 494.0Q932 545 880.0 585.0Q828 625 778.0 650.5Q728 676 659 707Q540 762 465.5 831.5Q391 901 391 1001Q391 1124 488.0 1226.0Q585 1328 727.0 1386.0Q869 1444 983 1444H995Q1064 1444 1138.5 1425.5Q1213 1407 1264.0 1363.0Q1315 1319 1315 1247Q1315 1161 1272 1118Q1200 1064 1145 1059H1133Q1118 1066 1118 1077Q1122 1095 1124.5 1103.0Q1127 1111 1130.0 1127.0Q1133 1143 1133 1157Q1133 1247 1042.5 1285.0Q952 1323 846 1323Q729 1323 651.0 1262.0Q573 1201 573 1092Q573 938 813 827Q913 783 990.0 738.5Q1067 694 1121.5 627.0Q1176 560 1176 469Q1176 321 1058.0 203.0Q940 85 768.0 20.0Q596 -45 453 -45H442Q356 -45 260.0 -9.0Q164 27 100.5 95.0Q37 163 37 254Z"/></svg>(<i>x</i>)</span><span>=</span>
+        <div class="frac"><span>1 − <i>e</i><sup>−1</sup></span><span>1 − <i>e</i><sup>−<i>x</i></sup></span></div>
+        <span>&gt;</span><span>1 − <i>e</i><sup>−1</sup></span>
+      </div>
+      <div class="range"></div>
+    </div>
+    <div class="example">
+      <div class="example-title"></div>
+      <div class="bar"><span class="early"></span><span class="late"></span></div>
+      <div class="example-key"><span></span><span></span></div>
+    </div>
+    <footer>
+      <span class="author">Rongjun Huang</span>
+      <span class="proof"></span>
+    </footer>
+  </section>
+</main>
+<script>
+const q = s => document.querySelector(s);
+const cn = location.hash.includes("zh");
+const story = location.hash.includes("story");
+document.documentElement.lang = cn ? "zh-Hans" : "en";
+document.body.classList.toggle('story',story);
+document.body.classList.toggle('cn',cn);
+const text = (selector,en,zh) => q(selector).innerHTML = cn ? zh : en;
+text(".id","THEOREM 1.1","定理 1.1");
+text("h1","The DeepSleep Theorem","大睡觉定理");
+text(".question","Suppose you sleep until the final year of your PhD.<br>How much of a full-time peer’s total output can you match?",
+  "睡到博士最后一年才开工，<br>你的科研产出能达到全程投入者的多少？");
+text(".atleast","At<br>least","至少");
+text(".hyp","Assume equal, fixed skill and shared access to AI tools.<br>Productivity grows as <span class='inline'>e<sup>t</sup></span>, with <span class='var'>t</span> in years.",
+  "假设两人能力相同且不变，共享最新的 AI 工具。<br>生产率按 <span class='inline'>e<sup>t</sup></span> 增长，时间 <span class='var'>t</span> 以年计。");
+text(".range","<i class='var'>x</i> = 2, 3, 4, …<br>years of study","学制 <i class='var'>x</i> 年<br><i class='var'>x</i> = 2, 3, 4, …");
+text(".proof","Verified in Lean 4 &nbsp;·&nbsp; 27 December 2026","Lean 4 形式化验证 &nbsp;·&nbsp; 2026 年 12 月 27 日");
+text(".example-title","A full-time peer’s output over four years","全程投入者的四年科研产出");
+const share = (1-Math.exp(-1))/(1-Math.exp(-4));
+q(".early").textContent = ((1-share)*100).toFixed(2)+"%";
+q(".late").textContent = (share*100).toFixed(2)+"%";
+q(".example-key span").style.width = q(".early").style.width = (1-share)*100+"%";
+text(".example-key span","First three years","前三年");
+text(".example-key span:last-child","Final year","最后一年");
+document.title = q("h1").textContent + " · Rongjun Huang";
+const points=[[36,187,3],[1004,185,3],[45,322,4],[1040,300,2],[158,346,4],[1011,436,4],[84,463,3],[252,90,2],[882,108,3],[313,85,2],[51,105,2],[970,337,3],[1032,489,4],[221,493,2]];
+if(story) points.push([355,-129,3],[721,-100,4],[66,-80,3],[944,-117,3],[182,-47,4],[520,-51,3],[640,-37,2],[767,-69,2],[815,-23,4],[187,527,4],[832,529,3]);
+for(const [x,y,d] of points.concat([[57,399,20],[1012,364,16],[1036,237,10],[49,227,10]])){
+ const s = document.createElement("i");s.className=d>=10?"spark":"star";
+ s.style.cssText="--d:"+d+"px;--o:"+(d>2?.72:.46)+";left:"+x+"px;top:"+(y+(story?166:0))+"px";
+ q(".stars").append(s);
+}
+</script>
+</html>

@@ -1,0 +1,5 @@
+# Versions used for the paper figures, GIF and independent numerical checks.
+numpy==2.2.6
+scipy==1.15.2
+matplotlib==3.10.3
+Pillow==11.3.0

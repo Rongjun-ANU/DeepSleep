@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The DeepSleep Theorem · Rongjun Huang</title>
+<meta name="description" content="What if you worked only in the final year of a PhD? Explore the 63.21% guarantee under fixed skill and exponential productivity growth, then change the assumptions.">
+<meta name="author" content="Rongjun Huang">
+<link rel="canonical" href="https://rongjun-anu.github.io/DeepSleep/">
+<link rel="alternate" hreflang="en" href="https://rongjun-anu.github.io/DeepSleep/">
+<link rel="alternate" hreflang="zh-Hans" href="https://rongjun-anu.github.io/DeepSleep/index_CN.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rongjun-anu.github.io/DeepSleep/">
+<meta property="og:title" content="The DeepSleep Theorem · Rongjun Huang">
+<meta property="og:description" content="What if you worked only in the final year of a PhD? Explore the 63.21% guarantee under fixed skill and exponential productivity growth, then change the assumptions.">
+<meta property="og:image" content="https://rongjun-anu.github.io/DeepSleep/posters/source/night-to-dawn.png">
+<meta property="og:image:alt" content="A doctoral student sleeps at a desk as the sun rises behind an observatory.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="web/style.css">
+<script src="web/model.js" defer></script>
+<script src="web/guide.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="mark" href="#top" aria-label="DeepSleep"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><path d="M5 25 Q26 25 30 9 A15 15 0 0 1 5 25" fill="#eeb883"/></svg>DeepSleep</a>
+  <nav><a href="#upgrades">Progress</a><a href="#experience">Skill</a><a href="#training">Training</a><a href="paper/phd_deep_sleep_law.pdf">Paper ↗</a><a class="lang" href="index_CN.html">中文</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="kicker">A mathematical thought experiment &nbsp; / &nbsp; Rongjun Huang</div>
+    <h1>The <em>DeepSleep</em> Theorem</h1>
+    <p class="subtitle">Research Productivity, Human Learning and Optimal Time Allocation under Exponential Technological Progress</p>
+    <p>Two PhD students start together. One works every year. The other sleeps until the final year. With equal, fixed skill and productivity <i>e<sup>t</sup></i> for both, that last year alone guarantees <b>at least 63.21%</b> of the full-time student’s output, however long the program lasts.</p>
+    <div class="guarantee" aria-hidden="true"><span class="kicker">Guaranteed share</span><strong>63.21%</strong><i>1 − e<sup>−1</sup></i></div>
+  </section>
+  <section class="experiment" aria-label="Terminal share">
+    <div class="display">
+      <div class="over" id="shareLabel"><span class="script-s">𝒮</span>(4) · Final year · equal skill</div>
+      <div class="reading" id="percent" aria-live="polite">64.39%</div>
+      <div id="caption"></div>
+      <svg id="plot" viewBox="0 0 560 224" role="img" aria-labelledby="caption"></svg>
+      <div class="legend"><span>Earlier work</span><span>Final sprint</span><span>Time in years →</span></div>
+    </div>
+    <div class="controls">
+      <div class="row"><h2>Change the assumptions</h2><button id="reset">Reset ↺</button></div>
+      <label for="years"><span>Program length <i>x</i></span><output id="yearsOut" for="years"></output></label>
+      <input id="years" type="range" min="2" max="12" step="1" value="4">
+      <label for="sprint"><span>Final sprint <i>k</i></span><output id="sprintOut" for="sprint"></output></label>
+      <input id="sprint" type="range" min="0.25" max="4" step="0.25" value="1">
+      <label for="growth"><span>AI growth rate <i>r</i></span><output id="growthOut" for="growth"></output></label>
+      <input id="growth" type="range" min="0.05" max="2" step="0.05" value="1">
+      <label for="discount"><span>Frontier discount <i>λ</i></span><output id="discountOut" for="discount"></output></label>
+      <input id="discount" type="range" min="0" max="2.5" step="0.05" value="0">
+      <div class="buttons"><button id="five">5-year case</button><button id="balance">Match growth</button><button id="early">Favour early work</button></div>
+    </div>
+  </section>
+  <div class="metrics">
+    <div>Net growth rate <i>r − λ</i><strong id="net"></strong></div>
+    <div><span id="limitLabel">Lower bound for <span class="script-s">𝒮</span>(x)</span><strong id="limit"></strong></div>
+    <div>Skill ratio to tie <i>β / α</i><strong id="tie"></strong></div>
+  </div>
+  <p class="result" id="insight"></p>
+  <section class="chapter">
+    <article>
+      <div class="kicker">01 &nbsp; / &nbsp; The original question</div>
+      <h2>Why is 63.21% guaranteed?</h2>
+      <p>The <b>DeepSleep function</b> <i><span class="script-s">𝒮</span>(x)</i> measures the final year’s share for an integer program length <i>x</i> ≥ 2 years. With productivity <i>e<sup>t</sup></i>, each year produces <i>e</i> times as much as the previous year. Moving both start dates multiplies both totals by the same factor.</p>
+      <div class="equation"><i><span class="script-s">𝒮</span>(x)</i> = <span class="frac"><span>1 − e<sup>−1</sup></span><span>1 − e<sup>−x</sup></span></span> &gt; 1 − e<sup>−1</sup></div>
+      <p>The denominator grows towards one and stays below it. The share falls from <b>64.39%</b> at four years to <b>63.64%</b> at five. It approaches 1 − <i>e</i><sup>−1</sup> ≈ 63.21% from above, so no larger bound works for every duration. The full-time student still finishes ahead.</p>
+      <p>If the sleeper has twice the fixed skill, multiply the share by two. In the original four-year example this gives 128.78% of the full-time total.</p>
+    </article>
+    <aside>
+      <div class="row"><h3>A longer PhD</h3><button id="play" aria-pressed="false">Play ▷</button></div>
+      <div class="film"><img id="animation" alt="𝒮(5) is 63.64%. The final year’s share approaches 63.21% from above as the program length grows from two to twelve years." src="web/poster.png"></div>
+      <p class="note">The animation holds the final sprint at one year, AI growth at 1 per year and the discount at zero. The dashed line is the limiting share.</p>
+    </aside>
+  </section>
+  <section class="chapter" id="upgrades">
+    <article>
+      <div class="kicker">02 &nbsp; / &nbsp; Uneven progress</div>
+      <h2>Does the bound survive a sudden upgrade?</h2>
+      <p>With equal fixed skill, let shared productivity <i>P</i> grow by a factor of at least <i>G</i> &gt; 1 over every rolling interval of <i>k</i> years. Growth can be uneven. The final <i>k</i> years account for more than <b>1 − 1/<i>G</i></b> of all output.</p>
+      <div class="equation">P(t + k) ≥ G P(t)</div>
+      <p>Take <i>k</i> = 1 and <i>G</i> = <i>e</i>. Pair each earlier instant with the instant one year later. Output before the final year accounts for less than 1/<i>e</i> of the total. The final year still delivers <b>at least 63.21%</b>.</p>
+      <p class="note">Here a shared upgrade raises the multiplier on <i>e<sup>t</sup></i> linearly over three months and then holds it steady. Use the program length above. The discount is zero.</p>
+      <details><summary>Is one strong year enough?</summary>
+        <p class="note">Let productivity stay at 1 for three years, then follow <i>1 + (e − 1)(t − 3)³</i> for one year. The final ratio <i>P(4) / P(3) = e</i> looks right, but earlier years fail the test. The last year delivers only <b>32.27%</b> of the total.</p>
+      </details>
+    </article>
+    <aside>
+      <div class="row"><h3>Time the upgrade</h3><button id="late">Final year</button></div>
+      <label for="upgrade"><span>Start after</span><output id="upgradeOut" for="upgrade"></output></label>
+      <input id="upgrade" type="range" min="0" max="3.75" step="0.25" value="3">
+      <label for="boost"><span>Upgrade multiplier</span><output id="boostOut" for="boost"></output></label>
+      <input id="boost" type="range" min="1" max="5" step="0.25" value="2">
+      <div class="darkplot">
+        <svg id="uneven" viewBox="0 0 560 224" role="img" aria-labelledby="upgradeRead"></svg>
+        <div class="legend"><span>Earlier work</span><span>Final year</span><span>Years →</span></div>
+      </div>
+      <p id="upgradeRead" aria-live="polite"></p>
+    </aside>
+  </section>
+  <section class="chapter" id="experience">
+    <article>
+      <div class="kicker">03 &nbsp; / &nbsp; Learning by doing</div>
+      <h2>What do the early years buy?</h2>
+      <p>Someone who learns by working can use the best tools with more experience. Let <i>ℓ</i> count active years and give both students the same skill curve. Compare two curves with the same initial slope <i>g</i>.</p>
+      <p><b class="bounded">Bounded</b> &nbsp; <i>u(ℓ) = 2 − e<sup>−gℓ</sup></i><br><b class="linear">Linear</b> &nbsp; <i>u(ℓ) = 1 + gℓ</i></p>
+      <p>With a fixed sprint, positive exponential tool growth and no decay, the long-run share stays positive <b>exactly when skill stays bounded</b>. This holds for any positive, nondecreasing skill curve. Even logarithmic learning eventually drives the share to zero.</p>
+      <p class="note">This separate experiment fixes <i>r</i> = 1 per year and <i>k</i> = 1 year with no discount or decay. At four years with <i>g</i> = 0.5, linear learning yields 32.76%. Skill decay at 0.2 per year during sleep would reduce it to 17.98%.</p>
+    </article>
+    <aside>
+      <div class="row"><h3>Final year’s share</h3><button id="long">40 years</button></div>
+      <label for="horizon"><span>Time horizon</span><output id="horizonOut" for="horizon"></output></label>
+      <input id="horizon" type="range" min="2" max="40" step="1" value="4">
+      <label for="skill"><span>Initial skill gain <i>g</i></span><output id="skillOut" for="skill"></output></label>
+      <input id="skill" type="range" min="0.05" max="1.5" step="0.05" value="0.5">
+      <svg id="skills" viewBox="0 0 450 202" role="img" aria-labelledby="skilltable"></svg>
+      <div class="note timeline">Time horizon in years →</div>
+      <table id="skilltable" aria-live="polite">
+        <thead><tr><th>Skill</th><th id="skillYear"></th><th>Limit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="bounded">Bounded</th><td id="boundedShare"></td><td id="boundedLimit"></td></tr>
+          <tr><th scope="row" class="linear">Linear</th><td id="linearShare"></td><td>0%</td></tr>
+        </tbody>
+      </table>
+    </aside>
+  </section>
+  <section class="chapter" id="training">
+    <article>
+      <div class="kicker">04 &nbsp; / &nbsp; Optimal time allocation</div>
+      <h2>Should you train before producing?</h2>
+      <p>Dedicated training builds skill at rate <i>a</i> and produces nothing. Research builds skill at rate <i>b</i> while delivering output. Both rates are gains per year in units of initial skill. Skill accumulates linearly without forgetting.</p>
+      <p>You may split your time in any proportion and switch as often as you like. The best schedule either starts work immediately or begins with full-time training and switches once to full-time work. It is unique up to changes on a set of measure zero. Training helps exactly when</p>
+      <div class="equation">a − b &gt; <span class="frac"><span>s</span><span>e<sup>sx</sup> − 1</span></span></div>
+      <p>Here <i>s = r − λ</i>. When <i>s</i> is zero, the threshold is 1/<i>x</i>. At equality, start producing immediately. The optimum uses the duration and net growth above and chooses its own production period.</p>
+      <h3>Four-year examples</h3>
+      <div class="buttons"><button id="fixed">Fixed skill at work</button><button id="half">Work teaches half as fast</button><button id="equal">Equal rates</button><button id="fast">Fast learning, falling value</button><button id="slow">Slow learning, rising value</button></div>
+    </article>
+    <aside class="optimizer">
+      <label for="learn"><span>Training rate <i>a</i></span><output id="learnOut" for="learn"></output></label>
+      <input id="learn" type="range" min="0" max="1.5" step="0.01" value="0.5">
+      <label for="work"><span>Learning at work <i>b</i></span><output id="workOut" for="work"></output></label>
+      <input id="work" type="range" min="0" max="1.5" step="0.01" value="0">
+      <div class="row"><span>Difference <i>a − b</i></span><b id="difference"></b></div>
+      <div class="row"><span>Threshold</span><b id="critical"></b></div>
+      <svg id="curve" viewBox="0 0 450 208" role="img" aria-labelledby="allocation"></svg>
+      <div class="row axis"><span>Training time (years)</span><span>Value / immediate work</span></div>
+      <p id="allocation" aria-live="polite"></p>
+      <div class="bar"><div id="trainbar"></div></div>
+      <p id="compare"></p>
+    </aside>
+  </section>
+  <section class="chapter" id="schedule">
+    <article>
+      <div class="kicker">05 &nbsp; / &nbsp; Try your own strategy</div>
+      <h2>Can a mixed schedule do better?</h2>
+      <p>Divide the program into four equal periods. Set the fraction devoted to training in each. The remaining time produces research. Try the same total training time up front, spread evenly, or alternating with work.</p>
+      <p id="scheduleContext"></p>
+      <div class="buttons"><button id="first">Train first</button><button id="even">Even split</button><button id="alternate">Alternate</button><button id="pure">Work throughout</button></div>
+      <p class="note">All values use immediate production at the selected working rate <i>b</i> as the baseline. The theorem covers all measurable allocations. The four sliders explore one family of examples.</p>
+    </article>
+    <aside class="plan">
+      <h3>Share of time spent training</h3>
+      <label for="part1"><span id="span1">Period 1</span><output id="part1Out" for="part1"></output></label>
+      <input id="part1" type="range" min="0" max="100" step="1" value="100">
+      <label for="part2"><span id="span2">Period 2</span><output id="part2Out" for="part2"></output></label>
+      <input id="part2" type="range" min="0" max="100" step="1" value="0">
+      <label for="part3"><span id="span3">Period 3</span><output id="part3Out" for="part3"></output></label>
+      <input id="part3" type="range" min="0" max="100" step="1" value="100">
+      <label for="part4"><span id="span4">Period 4</span><output id="part4Out" for="part4"></output></label>
+      <input id="part4" type="range" min="0" max="100" step="1" value="0">
+      <div class="row"><span>Your value</span><strong id="yourValue"></strong></div>
+      <div class="bar possible"><div id="yourBar"></div></div>
+      <div class="row"><span>Optimal value</span><strong id="bestValue"></strong></div>
+      <div class="bar"></div>
+      <p id="planResult" aria-live="polite"></p>
+    </aside>
+  </section>
+  <section class="chapter last">
+    <article>
+      <div class="kicker">Interpretation</div>
+      <h2>What can the model tell us?</h2>
+      <p>The thought experiment counts work that adds across time. Its rates are illustrative. Telescope time, peer review, failed hypotheses and degree milestones can all change the decision.</p>
+      <a class="paper" href="paper/phd_deep_sleep_law.pdf">Read the working paper ↗</a>
+    </article>
+    <aside>
+      <h3>Further reading</h3>
+      <p>Egghe (2010) gives the exponential share formula for recent literature. Von Weizsäcker (1967) studies education under technical progress and proposes including experience at work.</p>
+      <div class="buttons">
+        <a href="REFERENCES.md">Sources ↗</a><a href="lean/README.md">What Lean verifies ↗</a>
+        <a href="posters/DeepSleep-EN-feed.png">Poster ↗</a>
+        <a href="https://github.com/Rongjun-ANU/DeepSleep">GitHub ↗</a>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer><span>Rongjun Huang &nbsp; · &nbsp; Working draft<br>Lean proof completed on <time datetime="2026-12-27">27 December 2026</time></span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

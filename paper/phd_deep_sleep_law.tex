@@ -1,0 +1,659 @@
+% !TEX program = tectonic
+% Compile with tectonic phd_deep_sleep_law.tex
+% Optional figure rebuild with python3 plot_phd_deep_sleep_law.py
+% Revision of the December 2026 draft. Retains Eqs. (1)--(22).
+% Clarifies positive scales, bounded learning and distinct decision thresholds.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\definecolor{ink}{rgb}{0.065,0.17,0.26}
+\definecolor{teal}{rgb}{0.00,0.35,0.36}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={Rongjun Huang},pdftitle={The DeepSleep Theorem},
+  pdfsubject={Research Productivity, Human Learning and Optimal Time Allocation under Exponential Technological Progress}]{hyperref}
+\setlist{topsep=4pt,parsep=0pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+
+% Typography and section spacing
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.75em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\captionsetup{font=small,labelfont=bf,margin=6pt}
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textit{The DeepSleep Theorem}}
+\rhead{\small\textit{R. Huang}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Shorthand macros
+\newcommand{\reff}{r_{\mathrm{eff}}}
+\newcommand{\gcrit}{g_{\mathrm{crit}}}
+
+\title{\vspace{-1.5em}\color{ink}\textbf{The DeepSleep Theorem}\\[4pt]
+\large Research Productivity, Human Learning and Optimal Time Allocation\\under Exponential Technological Progress}
+\author{Rongjun Huang}
+\date{\small\color{teal}Lean proof completed on 27 December 2026\quad$\cdot$\quad Revised working draft}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent A student who sleeps until the final year can still produce \textbf{at least 63.21\%} of a full-time peer's cumulative output, however long the program lasts. This guarantee assumes equal, fixed ability, shared access to artificial intelligence (AI) and productivity $e^t$ with time in years. The DeepSleep function $\mathcal{S}(x)$ gives the fraction for a program of $x$ years. It falls from $64.39\%$ at four years to $63.64\%$ at five and approaches the sharp lower bound $1-e^{-1}$ from above.
+
+The guarantee also holds under uneven progress if productivity rises at least $e$-fold over every rolling year. A frontier discount as large as tool growth drives the limiting value share to zero. With exponential tool growth, no skill decay and a common nondecreasing learning curve, the final sprint retains a positive limiting share exactly when skill stays bounded. Finally, we allow researchers to divide time between training and productive work. When both activities build skill linearly, the difference between their learning rates determines whether any dedicated training pays. If it does, the unique optimum starts with full-time training.
+\end{abstract}
+
+\section{The DeepSleep guarantee}
+
+Can someone who sleeps through the first $x-1$ years of a PhD still do most of the work in the final year? A later spacecraft can arrive first if propulsion improves fast enough \cite{kennedy,heller}. For a large computation, waiting to buy a faster computer can shorten the time to completion \cite{gottbrath}. Here both students can adopt every new tool immediately. They share a deadline, so we compare how much they produce by that date.
+
+\subsection{The DeepSleep function and the 63.21\% guarantee}
+
+Two equally skilled students enter at time $n$ and graduate at $n+x$, where $x\ge2$ is an integer. Their skill stays fixed. Student $a$ works throughout. Student $b$ sleeps for $x-1$ years and works only in the final year. Assume productivity $A(t)=e^t$, a doubling every $\ln 2$ years (8.32 months). Integrating over each student's working time gives the \textbf{DeepSleep function}
+\begin{equation}
+    \mathcal{S}(x)=\frac{W_b}{W_a}
+    =\frac{\int_{n+x-1}^{n+x} e^t\,dt}{\int_n^{n+x}e^t\,dt}
+    =\frac{e^x-e^{x-1}}{e^x-1}
+    =\frac{1-e^{-1}}{1-e^{-x}}.
+    \label{eq:canonical}
+\end{equation}
+The common factor $e^n$ cancels. The sleeper produces exactly as much as $a$ does in the final year, so $\mathcal{S}(x)$ is also the final year's share of $a$'s total output.
+
+\begin{theorem}[DeepSleep guarantee]
+\label{thm:deepsleep}
+In this model, working only in the final year guarantees \textbf{at least 63.21\%} of the full-time student's output for every integer $x\ge2$. More precisely,
+\begin{equation}
+    \boxed{1-e^{-1}<\mathcal{S}(x)<1,\qquad \lim_{x\to\infty}\mathcal{S}(x)=1-e^{-1}\approx63.21\%.}
+    \label{eq:guarantee}
+\end{equation}
+No larger constant than $1-e^{-1}$ works for all durations.
+\end{theorem}
+
+\begin{proof}
+Since $1-e^{-1}<1-e^{-x}<1$ for $x>1$, Eq.~\eqref{eq:canonical} gives both strict inequalities. The denominator increases to one, so $\mathcal{S}(x)$ decreases to the stated bound.
+\end{proof}
+
+Starting from the work integrals, Lean and Mathlib establish the sharp bound and enclose it strictly between $6321/10000$ and $12643/20000$, certifying the rounding to 63.21\%.
+
+This ratio also appears in bibliometrics. Egghe \cite[\S{}II.4, Eqs. (5)--(8)]{egghe} computes the fraction of references from a recent interval under exponential growth. A one-year interval and annual growth factor $e$ give (1), its limit and the difference in (3). Here shared access to every upgrade turns that fraction into a comparison between two researchers.
+
+\subsection{How quickly does the share approach the bound?}
+
+For a four-year PhD, the final year accounts for $64.39\%$ of all output and the first three years together account for $35.61\%$. A fifth year brings the final year's share to $63.64\%$, just $0.43$ percentage points above the bound. The exact excess is
+\begin{equation}
+    \mathcal{S}(x)-(1-e^{-1})=\frac{1-e^{-1}}{e^x-1}.
+    \label{eq:gap}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.708\textwidth]{figures/fig0_deepsleep_S_x.pdf}
+    \caption{The DeepSleep function for $x>0$. The model starts at integer $x=2$. Dots mark $x=2,3,4,5$, and the horizontal dashed line marks the sharp lower bound. The grey dashed segment shows the extension below two years.}
+    \label{fig:deepsleep}
+\end{figure}
+
+In Figure~\ref{fig:deepsleep}, for $0<x<1$ the formula gives $\mathcal{S}(x)>1$ because a one-year sprint would start before enrolment. At $x=1$ both students work for the entire program.
+
+On the positive half-line $\mathcal{S}(x)=\tfrac{1-e^{-1}}{2}(1+\coth(x/2))$. It has a simple pole at zero and
+\begin{equation}
+    \mathcal{S}'(x)=-\frac{(1-e^{-1})e^x}{(e^x-1)^2}<0,\qquad
+    \int \mathcal{S}(x)\,dx=(1-e^{-1})\ln(e^x-1)+C_0.
+\end{equation}
+For $y>1-e^{-1}$ the inverse is $x=\ln\!\big(y/[y-(1-e^{-1})]\big)$. Table~\ref{tab:notation} lists the notation used throughout the paper.
+
+\subsection{A guarantee for uneven progress}
+
+Can productivity improve in bursts and still guarantee the same share?
+
+\begin{theorem}[growth over every rolling interval]
+\label{thm:extended1}
+ Let $x\ge k>0$ be real durations, with time measured from entry. Both students have equal fixed skill and use the same positive, locally integrable productivity $P(t)$. Write $I(t)=\int_0^t P(v)\,dv$. Suppose that for a fixed $G>1$,
+
+\[
+P(t+k)\ge G P(t)\qquad (0\le t\le x-k).
+\]
+
+Then
+
+\[
+\frac{I(x)-I(x-k)}{I(x)}
+\ge 1-\frac1G+\frac{I(k)}{G I(x)}>1-\frac1G.
+\]
+
+\end{theorem}
+\begin{proof} Integrate the growth condition over $[0,x-k]$ and shift the variable by $k$. This gives
+
+\[
+G I(x-k)\le\int_k^x P(v)\,dv=I(x)-I(k).
+\]
+
+Divide by $G I(x)>0$ and use $I(k)>0$. The path $P(t)=G^{t/k}$ attains equality in the first bound. As $x$ increases, $I(k)/I(x)$ tends to zero on this path, proving sharpness over all horizons.
+
+\end{proof}
+
+For $k=1$ and $G=e$, even a staircase of annual upgrades $P(t)=e^{\lfloor t\rfloor}$ preserves \textbf{at least 63.21\%}. The condition compares every pair of dates one year apart. Checking only the last pair can mislead. Over four years $P(t)=1+(e-1)\max(t-3,0)^3$ has $P(4)/P(3)=e$, yet the final year accounts for only 32.27\% of total output.
+
+\section{General exponential growth and intrinsic ability}
+
+\subsection{Doubling time and sprint duration}
+
+Let $A(t)=A_0e^{rt}$ with $A_0>0$, doubling time $T_2>0$ and $r=\ln 2/T_2$. Allow real durations $x>0$ and sprints $0<k\le x$. During active work, AI multiplies the students' respective abilities $\alpha>0$ and $\beta>0$, giving
+\begin{equation}
+    P_a(t) = \alpha A_0 e^{rt}, \qquad P_b(t) = \beta A_0 e^{rt}.
+\end{equation}
+Integrating over $[n,n+x]$ and $[n+x-k,n+x]$ eliminates both $A_0$ and $e^{rn}$, giving
+\begin{equation}
+    f(x;\, r, k, \alpha, \beta) = \frac{W_b}{W_a}
+    = \frac{\beta}{\alpha}\cdot\frac{1 - e^{-rk}}{1 - e^{-rx}}
+    = \frac{\beta}{\alpha}\cdot\frac{1 - 2^{-k/T_2}}{1 - 2^{-x/T_2}}.
+    \label{eq:general_law}
+\end{equation}
+In all limits as $x\to\infty$ we hold $k$ and the other parameters fixed. At fixed ability ratio, the limiting output ratio depends only on the number of doublings $k/T_2$ in the sprint,
+\begin{equation}
+    \lim_{x \to \infty} f(x;\, r, k, \alpha, \beta) = \frac{\beta}{\alpha}\left(1 - 2^{-k/T_2}\right).
+\end{equation}
+In the slow-AI limit $T_2 \to \infty$ ($r \to 0^+$), Eq.~\eqref{eq:general_law} smoothly recovers the linear pre-AI intuition $f \to (\beta/\alpha)(k/x)$.
+
+\subsection{Catching up, breaking even and output per unit of active time}
+
+\begin{corollary}[Overtaking Threshold and Break-Even Wake-Up Time]
+\label{cor:overtaking}
+By Eq.~\eqref{eq:general_law}, the sleeper matches or exceeds the full-time student's output ($W_b\ge W_a$) if and only if
+\begin{equation}
+    \frac{\beta}{\alpha} \ge \left(\frac{\beta}{\alpha}\right)_{\!\mathrm{crit}}
+    = \frac{1 - e^{-rx}}{1 - e^{-rk}}
+    = \frac{1 - 2^{-x/T_2}}{1 - 2^{-k/T_2}}.
+    \label{eq:overtaking}
+\end{equation}
+For fixed $\beta\ge\alpha$, the minimum sprint duration $k^*$ required to break even ($W_b=W_a$) is
+\begin{equation}
+    k^* = -\frac{1}{r}\ln\!\left[1 - \frac{\alpha}{\beta}\left(1 - e^{-rx}\right)\right].
+    \label{eq:kstar}
+\end{equation}
+\end{corollary}
+
+Table~\ref{tab:canonical_summary} gives the canonical benchmarks and Figure~\ref{fig:phase_basic} shows how they change with $T_2$. For $r=1$ and $k=1$, the ratio $\beta/\alpha=e/(e-1)\approx 1.582$ gives $W_b/W_a=1/(1-e^{-x})>1$ at every finite duration. A smaller fixed ability ratio fails for sufficiently long programs.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Canonical benchmarks ($r=1$, $T_2=\ln 2$ years). The ratio and threshold use $k=1$ year. The final column solves for $k$ at twice the ability.}
+    \label{tab:canonical_summary}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}clccc@{}}
+        \toprule
+        Duration $x$ & Typical Context & $\mathcal{S}(x)$ ($\beta=\alpha$) & Threshold $(\beta/\alpha)_{\mathrm{crit}}$ & Break-even $k^*$ ($\beta/\alpha = 2$) \\
+        \midrule
+        $2\ \mathrm{yr}$ & Master's degree & $73.11\%$ & $1.368\times$ & $0.566\ \mathrm{yr}$ ($6.8\ \mathrm{mo}$) \\
+        $3\ \mathrm{yr}$ & AU/UK PhD & $66.52\%$ & $1.503\times$ & $0.645\ \mathrm{yr}$ ($7.7\ \mathrm{mo}$) \\
+        $4\ \mathrm{yr}$ & Standard PhD & $64.39\%$ & $1.553\times$ & $0.675\ \mathrm{yr}$ ($8.1\ \mathrm{mo}$) \\
+        $5\ \mathrm{yr}$ & North American PhD & $63.64\%$ & $1.571\times$ & $0.686\ \mathrm{yr}$ ($8.2\ \mathrm{mo}$) \\
+        $\infty$ & Infinite extension limit & $63.21\%$ & $\frac{e}{e-1} \approx 1.582\times$ & $\ln 2 \approx 0.693\ \mathrm{yr}$ ($8.3\ \mathrm{mo}$) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{remark}[Effort ROI and the Deadline-Warrior Limit]
+For $\alpha=\beta$, dividing each student's output by active working time gives the relative return per unit of effort
+\begin{equation}
+    \eta(k) = \frac{W_b(k)/k}{W_a/x} = \frac{x}{k}\cdot\frac{1 - e^{-rk}}{1 - e^{-rx}}, \qquad
+    \lim_{k \to 0^+} \eta(k) = \frac{rx}{1 - e^{-rx}}.
+\end{equation}
+For $x=4$ and $r=1$, the last year yields $2.58$ times the full-time average per hour. As $k\to0^+$, this multiplier approaches $4.07$ while total sprint output tends to zero.
+\end{remark}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_deep_sleep_and_phase.pdf}
+    \caption{One-year sprint. \textbf{(a)} For equal abilities and $x>1$, a shorter doubling time increases the final year's share. Constant productivity gives $1/x$. \textbf{(b)} Curves show $x=2,3,4,5$ and the limit. Above each curve the sleeper wins for that duration. For $x\ge2$, the two-year and limiting curves bound the region where the outcome depends on duration.}
+    \label{fig:phase_basic}
+\end{figure}
+
+\section{Problem inflation, scooping and the Red Queen transition}
+
+The same amount of work can have less value if another group has already solved the problem. We model this possibility, along with rising standards of difficulty, by weighting each unit of work completed at time $t$ by $e^{-\lambda t}$, where $\lambda\ge0$ measures the rate of decline in its value. This is a deterministic discount model of competition.
+
+Multiplying the productivity and discount factors gives $e^{(r-\lambda)t}$. With net effective growth rate $\reff=r-\lambda$, the ratio of frontier-adjusted values becomes
+\begin{equation}
+    f_{\mathrm{infl}}(x;\, \reff, k) = \frac{V_b}{V_a}
+    = \begin{cases}
+        \dfrac{\beta}{\alpha}\cdot\dfrac{1 - e^{-\reff k}}{1 - e^{-\reff x}}, & \reff \neq 0, \\[10pt]
+        \dfrac{\beta}{\alpha}\cdot\dfrac{k}{x}, & \reff = 0.
+      \end{cases}
+    \label{eq:inflation}
+\end{equation}
+
+For equal abilities, set $\mu=\lambda/r$. Holding $r$ and $k$ fixed gives the order parameter
+\begin{equation}
+    \Phi(\mu) \equiv \lim_{x \to \infty} \frac{V_b}{V_a}
+    = \begin{cases}
+        1 - e^{-rk(1 - \mu)}, & \mu < 1, \\
+        0, & \mu \ge 1.
+      \end{cases}
+    \label{eq:order_param}
+\end{equation}
+At the \emph{Red Queen} point $\mu=1$, $\Phi$ is continuous with left and right derivatives $-rk$ and $0$ (Figure~\ref{fig:extensions}a). The name borrows Van Valen's evolutionary metaphor \cite{vanvalen}. The kink occurs only in the infinite-duration limit. At finite $x$, both integrals are smooth in $\reff$ and the denominator is positive.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+    \item In the \textbf{Deep Sleep phase} ($\mu<1$), growth outpaces discounting. The limiting share is $1-e^{-(r-\lambda)k}$.
+    \item At the \textbf{Red Queen point} ($\mu=1$), growth and discounting cancel. Every year has equal weight, so the share is $k/x$.
+    \item In the \textbf{Early-Bird phase} ($\mu>1$), put $\gamma=\lambda-r>0$. For arbitrary abilities Eq.~\eqref{eq:inflation} becomes
+    \begin{equation}
+        f_{\mathrm{infl}} = \frac{\beta}{\alpha}\,e^{-\gamma(x-k)}\cdot\frac{1 - e^{-\gamma k}}{1 - e^{-\gamma x}},
+    \end{equation}
+    Shifting an equal-length sprint one year later multiplies its value by $e^{-\gamma}$. Extending the program by a year also changes the denominator, so the ratio of successive terminal shares tends to $e^{-\gamma}$ only as $x\to\infty$.
+\end{itemize}
+
+At $x=4$, $r=k=1$ and $\beta=\alpha$, the last year's share falls from $64.4\%$ at $\mu=0$ to $25.0\%$ at $\mu=1$, $10.2\%$ at $\mu=1.5$ and $3.2\%$ at $\mu=2$.
+
+The same ratio occurs in the classical gambler's ruin problem \cite[Propositions 1.1--1.2]{sigman}. For integer $0<k<x$ take initial capital $k$, target $x$ and loss-to-win odds $e^{-r_{\mathrm{eff}}}$. The probability of reaching the target before zero equals (11) at equal skill. The research model also admits real durations.
+
+\section{Human learning and skill decay during sleep}
+
+Research experience can improve problem selection and the use of AI tools. We return to undiscounted output and let skill grow linearly with active time at slope $g\ge0$. During inactivity, skill decays at rate $\delta\ge0$. In elapsed time $\tau=t-n$, the active skill factors are
+\begin{align}
+    u_a(\tau) &= \alpha\left(1 + g\tau\right), & \tau &\in [0,\, x], \\
+    u_b(\tau) &= \beta\,e^{-\delta(x-k)}\left[1 + g\big(\tau - (x-k)\big)\right], & \tau &\in [x-k,\, x].
+\end{align}
+Evaluating $\int u(\tau) A_0 e^{r(n+\tau)}\,d\tau$ by parts gives the exact closed forms
+\begin{align}
+    W_a &= \frac{\alpha A_0 e^{rn}}{r}\left[\left(1 + gx - \frac{g}{r}\right)e^{rx} - \left(1 - \frac{g}{r}\right)\right], \label{eq:Wa_dyn} \\
+    W_b &= \frac{\beta A_0 e^{rn}}{r}\,e^{-\delta(x-k)}\left[\left(1 + gk - \frac{g}{r}\right)e^{rx} - \left(1 - \frac{g}{r}\right)e^{r(x-k)}\right]. \label{eq:Wb_dyn}
+\end{align}
+
+\begin{proposition}[Loss and recovery of the positive limit]
+\label{prop:learning_break}
+\leavevmode
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+    \item For \textbf{unbounded linear learning} with $g>0$ and no rust ($\delta=0$), the output ratio satisfies
+    \begin{equation}
+        f_{\mathrm{dyn}}(x) = \frac{W_b}{W_a} \sim \frac{\beta}{\alpha}\cdot\frac{1 + gk - \frac{g}{r} - \left(1 - \frac{g}{r}\right)e^{-rk}}{g x} \propto \frac{1}{x} \longrightarrow 0.
+    \end{equation}
+    \item For \textbf{bounded learning}, let $s$ denote each student's own active time and multiply initial ability by $u(s)=1+M(1-e^{-\lambda_L s})$, with $M\ge0$, $\lambda_L>0$ and $\delta=0$. The limiting ratio is positive and, for $M>0$, strictly below the static limit. For distinct rates,
+    \begin{equation}
+        \lim_{x \to \infty} f_{\mathrm{sat}}(x)
+        = \frac{\beta}{\alpha}\left[1 - e^{-rk} - \frac{M r}{(1+M)(r - \lambda_L)}\left(e^{-\lambda_L k} - e^{-rk}\right)\right], \qquad (r \neq \lambda_L).
+    \end{equation}
+    When $\lambda_L=r$, the limit is
+    \[
+      \frac{\beta}{\alpha}\left[1-e^{-rk}-\frac{M r k}{1+M}e^{-rk}\right].
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For linear learning, divide both outputs by $A_0 e^{r(n+x)}/r$. At zero rust the numerator is constant in $x$ and the denominator grows as $\alpha g x$. With rust, the ratio acquires the factor $e^{-\delta(x-k)}$. Early experience changes how much each student can produce with the same tools during the final sprint.
+
+For bounded learning, divide both outputs by $A_0 e^{r(n+x)}$. Write $h=L-s$ for time remaining in an interval of length $L=x$ or $k$. Then the denominator becomes $\alpha\int_0^x u(x-h)e^{-rh}\,dh$ and tends to $\alpha(1+M)/r$ by the bounded skill criterion proved below. The numerator is $\beta\int_0^k u(k-h)e^{-rh}\,dh$. It is positive and, for $M>0$, strictly below $\beta(1+M)\int_0^k e^{-rh}\,dh$. Integration gives both formulas, since at $\lambda_L=r$ the product $e^{-\lambda_L(k-h)}e^{-rh}$ equals $e^{-rk}$.
+\end{proof}
+
+Quantitative comparisons for a standard $4$-year PhD are listed in Table~\ref{tab:dynamic_summary} and plotted in Figure~\ref{fig:extensions}b.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Impact of dynamic human learning and sleep rust on a $4$-year PhD ($r=1$, $k=1\ \mathrm{yr}$, $\beta/\alpha=1$).}
+    \label{tab:dynamic_summary}
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        Human Skill Dynamics & $W_b / W_a$ ($x=4\ \mathrm{yr}$) & Asymptotic Behavior ($x \to \infty$) \\
+        \midrule
+        Static baseline ($g=0,\; \delta=0$) & $64.39\%$ & Floor $63.21\%$ \\
+        Moderate linear learning ($g=0.25,\; \delta=0$) & $41.70\%$ & Order $1/x$ \\
+        Strong linear learning ($g=0.50,\; \delta=0$) & $32.76\%$ & Order $1/x$ \\
+        Linear learning + rust ($g=0.50,\; \delta=0.20$) & $17.98\%$ & Order $e^{-\delta(x-k)}/x$ \\
+        Bounded skill ($M=2,\; \lambda_L=0.4,\; \delta=0$) & $38.07\%$ & Revived plateau $29.61\%$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Exactly when does a positive share survive?}
+
+\begin{theorem}[bounded skill criterion]
+\label{thm:extended4}
+ Fix $r>0$, $k>0$ and $\alpha,\beta>0$. Suppose that both researchers share a positive, nondecreasing skill multiplier $u(\ell)$ as a function of active time $\ell\ge0$. Let $U=\lim_{\ell\to\infty}u(\ell)$, possibly infinite. With no skill decay during sleep,
+
+\[
+\lim_{x\to\infty}\frac{W_b}{W_a}>0
+\quad\Longleftrightarrow\quad U<\infty.
+\]
+
+\end{theorem}
+\begin{proof} Measure time $v$ backwards from the deadline and cancel the common final productivity. Including the multiplicative sleep penalty of (15) gives
+
+\[
+B(L)=\int_0^L e^{-rv}u(L-v)\,dv,\qquad
+\frac{W_b}{W_a}=\frac{\beta}{\alpha}e^{-\delta(x-k)}\frac{B(k)}{B(x)}.
+\]
+
+For $t\ge0$, $h>0$ and $L\ge t+h$, keeping just the last $h$ years gives $(1-e^{-rh})u(t)\le rB(L)\le u(L)$. Taking $t$ and then $h$ large gives $B(L)\to U/r$, even for $U=\infty$. Also $0<B(k)<\infty$.
+
+\noindent Thus at $\delta=0$,
+\[
+\lim_{x\to\infty}\frac{W_b}{W_a}
+=\begin{cases}
+(\beta/\alpha)\,r B(k)/U,&U<\infty,\\
+0,&U=\infty .
+\end{cases}
+\]
+
+For $\delta>0$, $B(x)\ge B(k)$ and the sleep penalty forces the limit to zero in both cases. \end{proof}
+
+Even logarithmic learning, $u(\ell)=1+\log(1+\ell)$ in year units, eventually removes the positive floor. Bounded learning preserves a positive share at zero decay, but Table 2 shows that the share can be far below 63.21\%.
+
+\section{Optimal control and the Stealth Training Theorem}
+\subsection{Training followed by production at fixed skill}
+
+What if training and production compete for the same hours? We now allow a single switch at $\tau\in[0,x]$. The initial skill is $u_0>0$ and the effective rate is $\reff=r-\lambda$.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+    \item \textbf{Stealth training} lasts from $0$ to $\tau$. The student produces no output and increases skill to $u_0(1+g\tau)$ by studying the field, choosing problems and practicing with AI.
+    \item \textbf{Production} lasts from $\tau$ to $x$. The student works at the acquired skill level throughout this interval.
+\end{itemize}
+For $\reff\ne0$, the frontier-adjusted value is
+\begin{equation}
+    V_c(\tau) = u_0(1 + g\tau)\int_{\tau}^{x} e^{\reff t}\,dt
+    = \frac{u_0}{\reff}(1 + g\tau)\left(e^{\reff x} - e^{\reff \tau}\right),
+    \label{eq:stealth_obj}
+\end{equation}
+with continuous limit $V_c(\tau) = u_0(1 + g\tau)(x - \tau)$ at the Red Queen point $\reff = 0$.
+
+\begin{theorem}[Training threshold and exact Lambert $W$ solution]
+\label{thm:stealth}
+Let $u_0>0$, $x>0$, $\reff\in\mathbb{R}$ and $g>0$. Among these single-switch schedules, Eq.~\eqref{eq:stealth_obj} has a unique maximizer $\tau^*\in[0,x)$. The threshold for training is
+\begin{equation}
+    \gcrit(\reff, x) =
+    \begin{cases}
+        \dfrac{\reff}{e^{\reff x} - 1}, & \reff \neq 0, \\[8pt]
+        \dfrac{1}{x}, & \reff = 0.
+    \end{cases}
+    \label{eq:gcrit}
+\end{equation}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+    \item If $g \le \gcrit(\reff, x)$, then $\tau^* = 0$ (immediate full-time production is optimal).
+    \item If $g>\gcrit(\reff,x)$, the positive optimizer is given by the principal Lambert branch $W_0$ as
+    \begin{equation}
+        \tau^* =
+        \begin{cases}
+            \dfrac{W_0\!\left(e^C\right) - 1}{\reff} - \dfrac{1}{g}, \quad C \equiv 1 + \reff\!\left(x + \dfrac{1}{g}\right), & \reff \neq 0, \\[10pt]
+            \dfrac{1}{2}\!\left(x - \dfrac{1}{g}\right), & \reff = 0.
+        \end{cases}
+        \label{eq:lambertw}
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\reff\ne0$, differentiating Eq.~\eqref{eq:stealth_obj} gives
+\[
+    \frac{1}{u_0}\frac{dV_c}{d\tau}
+    = e^{\reff\tau}\left[g\int_0^{x-\tau}e^{\reff t}\,dt-(1+g\tau)\right]
+    = e^{\reff\tau}\left[g\,\frac{e^{\reff(x-\tau)} - 1}{\reff} - (1 + g\tau)\right].
+\]
+The bracket has derivative $-g(e^{\reff(x-\tau)}+1)<0$ and value $-(1+gx)<0$ at $x$. It starts positive exactly when $g>\gcrit(\reff,x)$, since $\int_0^x e^{\reff t}\,dt>0$ for either sign of $\reff$. In this case the derivative of $V_c$ changes sign once, from positive to negative. Otherwise that derivative is strictly negative for $\tau>0$, including when $g=\gcrit$.
+
+At an interior root, set $z=\reff(x-\tau^*)$. The vanishing derivative gives $e^z+z=C$, with $C$ as in Eq.~\eqref{eq:lambertw}. Thus $C-z=e^z>0$. Multiplying by $e^{C-z}$ yields
+\[
+ (C-z)e^{C-z}=e^C.
+\]
+Since $e^C>0$, the unique real solution is $C-z=W_0(e^C)$ \cite{dlmf}. Substitution gives Eq.~\eqref{eq:lambertw}. For $\reff=0$, the derivative is $u_0(gx-1-2g\tau)$, which gives the threshold $1/x$ and the stated optimizer.
+\end{proof}
+
+For fixed $\reff>0$, the threshold falls exponentially as $x$ grows. At $x=4$ and $\reff=1$, a linear gain of $2\%$ of initial skill per year exceeds the threshold of $0.0187\ \mathrm{yr}^{-1}$ (Figure~\ref{fig:extensions}c). At $g=0.5\ \mathrm{yr}^{-1}$, the optimum allocates $2.33$ years ($58\%$) to training and $1.67$ years to production. This yields $1.79$ times the value of \emph{immediate production at fixed initial skill}, a gain of $79\%$.
+
+\paragraph{What if the student learns while producing?}
+Suppose production itself allows the same learning slope as dedicated training. For matching $u_0$, $g>0$ and $\reff$, the full-time learner's advantage over a switch at $\tau$ is
+\[
+\begin{aligned}
+u_0\int_0^x (1+gt)e^{\reff t}\,dt - V_c(\tau)
+&=u_0\int_0^\tau (1+gt)e^{\reff t}\,dt\\
+&\quad +u_0 g\int_\tau^x (t-\tau)e^{\reff t}\,dt>0 .
+\end{aligned}
+\]
+For $\tau>0$ the first term is positive and for $\tau<x$ the second is positive. Thus the full-time learner strictly outperforms every single-switch schedule. For the parameters above, learning while producing yields $2.54$ times the static baseline.
+
+\subsection{Does a single switch remain optimal when work builds skill?}
+
+Both activities can build skill. For $x>0$, let $h:[0,x]\to[0,1]$ be any measurable training fraction. The researcher may divide each day between activities or change plans repeatedly. The slopes $a=g_{\mathrm{train}}\ge0$ and $b=g_{\mathrm{work}}\ge0$ measure skill gains per year in units of initial skill. Here $a,b$ denote rates, distinct from the student subscripts. Set $\Delta=a-b$, $s=r_{\mathrm{eff}}\in\mathbb R$, $w(t)=e^{st}$ and $A_s(L)=\int_0^L w(v)\,dv$. With $u_0>0$,
+
+\[
+\begin{aligned}
+H(t)&=\int_0^t h(v)\,dv,\qquad u(t)=u_0[1+bt+\Delta H(t)],\\
+J[h]&=\int_0^x w(t)(1-h(t))u(t)\,dt .
+\end{aligned}
+\]
+
+Training earns no direct output. Skill accumulates linearly without forgetting and has no terminal reward. The opportunity cost of training includes lost experience at work \cite{bils}.
+
+\begin{theorem}[optimal allocation with learning at work]
+\label{thm:extended5}
+ Up to changes on a set of measure zero, the unique maximizer trains full time until $\tau^*$ and then works full time. The initial training block has positive length precisely when
+
+\[
+\Delta>\frac{1}{A_s(x)}=g_{\mathrm{crit}}(s,x).
+\]
+
+Otherwise $\tau^*=0$, including equality. In the interior the unique switch solves
+
+\[
+\Delta A_s(x-\tau^*)=1+a\tau^*.
+\]
+
+Training must improve skill faster than the work it displaces. The left side uses this difference in rates. The right side uses the entire training rate, since all time up to the switch goes to training. For $b=0$ and $a>0$, Theorem 5.1 also solves the unrestricted problem.
+
+\end{theorem}
+\begin{proof} When $\Delta\le0$, immediate work attains at least as much skill everywhere. Any training on a set of positive measure also costs strictly positive output. Suppose $\Delta>0$. Put $Q(t)=\int_t^x w(v)\,dv$. Both $H$ and $Q$ are absolutely continuous, with $H(0)=Q(x)=0$. Integration by parts gives $\int_0^x wH\,dt=\int_0^x hQ\,dt$. Subtracting the value of working throughout yields
+\[
+\begin{aligned}
+\frac{J[h]-J[0]}{u_0}&=\int_0^x h(t)F(t,H(t))\,dt,\\
+F(t,y)&=\Delta Q(t)-w(t)(1+bt+\Delta y).
+\end{aligned}
+\]
+
+For a fixed amount of training $y$, compare its marginal value at $t$ with its value at the earliest feasible date $y$. For $t<x$,
+
+\[
+\frac{F(t,y)}{Q(t)}
+=\Delta-\frac{1+bt+\Delta y}{A_s(x-t)}.
+\]
+
+This decreases strictly in $t$ for every sign of $s$. Since $Q$ is positive and decreasing before $x$, whenever $y<t$ and $F(t,y)\ge0$ we obtain $F(t,y)<F(y,y)$. Negative values and $t=x$ give the same strict upper bound after taking the positive part on the right. Thus, with $[z]_+=\max(z,0)$,
+
+\[
+F(t,y)<[F(y,y)]_+\quad(0\le y<t\le x),\qquad
+\frac{F(y,y)}{w(y)}=\Delta A_s(x-y)-1-ay.
+\]
+
+The last expression decreases strictly to $-1-ax$. Its positive set is exactly $[0,\tau^*)$, with the threshold and root stated above. As $H(t)\le t$, the comparison holds weakly at $y=H(t)$. Apply the chain rule to the primitive of $[F(y,y)]_+$ along the absolutely continuous path $H$.
+
+\[
+\frac{J[h]-J[0]}{u_0}
+\le\int_0^{H(x)}[F(y,y)]_+\,dy
+\le\int_0^x[F(y,y)]_+\,dy.
+\]
+
+Training throughout $[0,\tau^*)$ and working thereafter attains both bounds. Equality in the first requires $H(t)=t$ and $F(t,t)\ge0$ almost everywhere that $h(t)>0$. Hence there is no training after $\tau^*$ up to a null set. Equality in the second requires $H(x)\ge\tau^*$ by positivity before the switch. As $h\le1$, this forces full training almost everywhere before $\tau^*$ and proves uniqueness.
+
+\end{proof}
+The Lean proof works directly with measurable schedules. It verifies the gain identity, the substitution along $H$ and the equality conditions in the original time variable.
+
+\textbf{Explicit date.} For an interior solution let $q=\Delta/a$ and $C_q=q+s(x+1/a)$. At $s\ne0$ the switch equation gives $q e^z+z=C_q$ with $z=s(x-\tau^*)$. Thus $(C_q-z)e^{C_q-z}=q e^{C_q}>0$. At $s=0$ the equation is linear. Together these give
+
+\[
+\tau^*=\begin{cases}
+\dfrac{W_0(qe^{C_q})-q}{s}-\dfrac1a,&s\ne0,\\[6pt]
+\dfrac{\Delta x-1}{2a-b},&s=0 .
+\end{cases}
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{For $x=4$, $s=1$ and $a=0.5$ per year, compare each optimum with immediate production at the \textbf{same} rate of learning on the job $b$.}
+\label{tab:tworates}
+\begin{tabular}{rrr}
+\toprule
+$b$ per year & $\tau^*$ in years & $J[h^*]/J[0]$ \\
+\midrule
+0 & 2.327178 & 1.790237 \\
+0.25 & 1.839170 & 1.161925 \\
+0.48 & 0.045916 & 1.000013 \\
+0.49 & 0 & 1 \\
+0.50 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain falls from 79.02\% to 16.19\% when work builds skill half as fast as dedicated training. At $b\ge0.5-1/(e^4-1)\approx0.48134$ per year, immediate production is optimal.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_extensions_phase_and_control.pdf}
+    \caption{\textbf{(a)} For $x=2,3,4,5$ the curves are smooth. The limiting curve has a kink at $\lambda/r=1$. \textbf{(b)} The five cases in Table~\ref{tab:dynamic_summary} use $\delta=0$ except the red curve ($g=0.5$, $\delta=0.2$). The bounded case uses $M=2$, $\lambda_L=0.4$. Both panels use $r=1$, $k=1$ and equal ability. \textbf{(c)} At $x=4$ with $b=0$, training is optimal above the red boundary. Contours give the fraction of time spent training.}
+    \label{fig:extensions}
+\end{figure}
+
+\subsection{Relation to earlier allocation models}
+
+Ben-Porath \cite{benporath} and von Weizs\"acker \cite[pp. 249--254]{weiz} study when education precedes work. Von Weizs\"acker allows fractional allocation and an affine productivity function. His stock of training depreciates at rate $d>0$ and his classification assumes $d-s>0$ in our notation. It includes a mixed phase in which training maintains skill. Setting $d=0$, choosing affine productivity and imposing one switch recovers (20) at the boundary of his model. His assumptions exclude our example $d=0$, $s=1$.
+
+Von Weizs\"acker \cite[\S{}7(b), pp. 256--257]{weiz} explicitly proposes including experience acquired at work. Theorem 5.2 examines a linear case of that question. Related models combine both sources of learning \cite{kill,bils} and allow scientists to allocate time while knowledge depreciates \cite{novak}. In Weiss's framework \cite[\S{}3]{weiss}, normalizing hours and the wage scale to one and choosing skill growth $b+\Delta h$ gives our dynamics. Groth and Growiec \cite[Eqs. (8)--(9)]{groth} give the schooling objective underlying (20) for unit survival and an affine wage.
+
+An exact correspondence also holds for $b=0$, $a>0$, $s\le0$. In the growth and reproduction model of Lindh et al. \cite[Methods S1, Theorem 1]{lindh}, take mortality $-s$, state $(1+aH)^2/(2a)$ and growth function $v\mapsto\sqrt{2av}$. The growth rate along this path is $h(1+aH)$ and the reward density is $w(1-h)(1+aH)$. Their switching threshold agrees with ours in this range. The proof above treats both learning rates and all signs of net growth directly.
+
+The scalar Lambert inversion in (22) has counterparts in solar-cell power \cite[\S{}2]{sanchez} and pricing \cite[\S{}6.1]{correa}. For $s\ne0$ set $v=|s|(\tau+1/g)$ and $m=|s|(x+1/g)$. Up to a positive constant, (20) becomes $v(e^m-e^v)$ for $s>0$ and $v(e^{-v}-e^{-m})$ for $s<0$. The feasible interval here is $|s|/g\le v\le m$.
+
+\section{Practical constraints and conclusions}
+
+The $63.21\%$ guarantee assumes fixed skill and productivity $e^t$. With a moving frontier, $r-\lambda$ sets the weight of late work. Training first pays if $g>\gcrit$ in Theorem~\ref{thm:stealth}. Take $x=4$.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+    \item If $\reff=-0.5$ and $g=1$, the threshold is $0.5783$. Training for $0.629$ years increases value by about $12.1\%$ even though later work carries less weight.
+    \item If $\reff=1$ and $g=0.01$, the threshold is $0.0187$. Immediate production is optimal even though later work carries more weight.
+\end{itemize}
+Short sprints leave less time to repeat failed experiments. Applications require estimates of review and scheduling delays, both rates and learning during production.
+
+\newpage
+\noindent\textbf{What remains of the guarantee?} The sharp 63.21\% floor extends to irregular upgrades under Theorem 1.2. With exponential progress and no decay, Theorem 4.2 shows exactly when a positive limiting share survives. If work itself teaches the researcher, the threshold applies to the extra skill gained through training. The comparison must use the same learning opportunities on both sides. These conclusions describe a model with shared upgrades and a fixed deadline. The examples use hypothetical rates.
+
+\textbf{Contributions.} Rongjun Huang proposed the thought experiment, the original function and the ability multipliers. Gemini helped develop the initial models and draft. Codex assisted with the literature review, the two generalizations, the allocation result and its proof, both editions, the interactive guide and the numerical checks and the Lean proofs.
+
+\noindent\textbf{Figures.} Run \texttt{python3 plot\_phd\_deep\_sleep\_law.py} for vector PDFs and 600 dpi PNGs.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\bibitem{kennedy} A. Kennedy (2006).
+\href{https://gwern.net/doc/statistics/decision/2006-kennedy.pdf}{Interstellar travel: The wait calculation and the incentive trap of progress}. \emph{Journal of the British Interplanetary Society} \textbf{59}, 239--246.
+\bibitem{heller} R. Heller (2017).
+\href{https://doi.org/10.1093/mnras/stx1493}{Relativistic generalization of the incentive trap of interstellar travel with application to Breakthrough Starshot}. \emph{Monthly Notices of the Royal Astronomical Society} \textbf{470}, 3664--3671.
+\bibitem{gottbrath} C. Gottbrath, J. Bailin, C. Meakin, T. Thompson and J. J. Charfman (1999).
+\href{https://arxiv.org/abs/astro-ph/9912202}{The effects of Moore's law and slacking on large computations}. Preprint, arXiv:astro-ph/9912202.
+\bibitem{vanvalen} L. Van Valen (1973).
+\href{https://www.mn.uio.no/ibv/english/research/sections/ebe/van-valen/evolutionary-theory/volume-1/vol-1-no-1-pages-1-30-l-van-valen-a-new-evolutionary-law.pdf}{A new evolutionary law}. \emph{Evolutionary Theory} \textbf{1}, 1--30.
+\bibitem{dlmf} NIST.
+\href{https://dlmf.nist.gov/4.13}{Lambert $W$-function}. \emph{Digital Library of Mathematical Functions}, \S{}4.13, Eq. 4.13.1.
+\bibitem{benporath} Y. Ben-Porath (1967).
+\href{https://doi.org/10.1086/259291}{The production of human capital and the life cycle of earnings}. \emph{Journal of Political Economy} \textbf{75}, 352--365.
+\bibitem{weiz} C. C. von Weizs\"acker (1967).
+\href{https://files.eric.ed.gov/fulltext/ED024138.pdf\#page=242}{Training policies under conditions of technical progress: A theoretical treatment}. In \emph{Mathematical Models in Educational Planning}, OECD, Paris, pp. 245--257.
+\bibitem{kill} M. R. Killingsworth (1982).
+\href{https://doi.org/10.2307/2297274}{``Learning by doing'' and ``investment in training'': A synthesis of two ``rival'' models of the life cycle}. \emph{The Review of Economic Studies} \textbf{49}, 263--271.
+\bibitem{novak} A. J. Nov\'ak and G. Feichtinger (2022).
+\href{https://doi.org/10.1007/s10100-021-00755-4}{Accumulation and obsolescence of research knowledge}. \emph{Central European Journal of Operations Research} \textbf{30}, 1151--1166.
+\bibitem{egghe} L. Egghe (2010). \href{https://doi.org/10.1007/s11192-009-0057-3}{A model showing the increase in time of the average and median reference age and the decrease in time of the Price Index}. \emph{Scientometrics} \textbf{82}, 243--248.
+\bibitem{groth} C. Groth and J. Growiec (2017). \href{https://eusp.org/sites/default/files/archive/ec_dep/wp/Ec-2017_04.pdf}{Do Mincerian wage equations inform how schooling influences productivity?} European University at St. Petersburg, Department of Economics, Working Paper 2017/04.
+\bibitem{lindh} M. Lindh, J. Johansson, K. Bolmgren, N. L. P. Lundstr\"om, \AA{}. Br\"annstr\"om and N. Jonz\'en (2016). \href{https://doi.org/10.1111/nph.13706}{Constrained growth flips the direction of optimal phenological responses among annual plants}. \emph{New Phytologist} \textbf{209}, 1591--1599. Methods S1, Theorem 1.
+\bibitem{weiss} Y. Weiss (1986). \href{https://doi.org/10.1016/S1573-4463\%2886\%2901014-3}{The determination of life cycle earnings: A survey}. In \emph{Handbook of Labor Economics}, vol. 1, 603--640.
+\bibitem{bils} M. Bils and P. J. Klenow (2000). \href{https://doi.org/10.1257/aer.90.5.1160}{Does schooling cause growth?} \emph{American Economic Review} \textbf{90}, 1160--1183.
+\bibitem{sigman} K. Sigman (2009). \href{https://www.columbia.edu/~ks20/stochastic-I/stochastic-I-GRP.pdf}{Gambler's ruin problem}. Columbia University, Propositions 1.1--1.2.
+\bibitem{sanchez} A. Sanchez Garcia and R. Strandberg (2021). \href{https://doi.org/10.3390/app112210952}{Analytical modeling of the maximum power point with series resistance}. \emph{Applied Sciences} \textbf{11}, 10952.
+\bibitem{correa} J. Correa, D. Pizarro and G. J. Vulcano (2024). \href{https://doi.org/10.1287/mnsc.2023.4794}{The value of observing the buyers' arrival time in dynamic pricing}. \emph{Management Science} \textbf{70}, 2107--2121.
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+\noindent Time is measured in years and rates in inverse years. The limits as $x\to\infty$ hold $k$ and the other model parameters fixed. In Section~4, $\tau$ measures elapsed time. In Section~5, it denotes the chosen switching time.
+
+\begingroup
+\centering\small
+\captionsetup{hypcap=false}
+\captionof{table}{Symbols and their meanings, grouped by section.}
+\label{tab:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{0.68\linewidth}r@{}}
+\toprule
+Symbol & Meaning & Section \\
+\midrule
+$a,\ b$ & Full-time student and sleeper, respectively & 1 \\
+$t,\ n$ & Calendar time and common start date. Time in Section~5 starts at zero. & 1 \\
+$x$ & Program length. Integer $x\ge2$ in Theorem~1.1, real $x>0$ from Theorem~1.2. & 1 \\
+$A(t),\ A_0$ & Productivity at unit skill and its initial scale $A_0>0$ at $t=0$ & 1--2 \\
+$W_a,\ W_b$ & Cumulative output of each student & 1 \\
+$\mathcal{S}(x)$ & DeepSleep function, the final year's share at $r=1$ and equal fixed skill & 1 \\
+$e,\ \ln,\ \coth$ & Base of natural logarithms, natural logarithm and hyperbolic cotangent & 1 \\
+$y,\ C_0$ & Value $y=\mathcal{S}(x)$ in the inverse formula and constant of integration & 1 \\
+$P(t),\ I(t),\ G$ & Shared productivity, cumulative work and minimum growth factor over each interval of length $k$ & 1 \\
+\midrule
+$r,\ T_2$ & Productivity growth rate and doubling time, $r=\ln 2/T_2>0$ & 2 \\
+$k,\ k^*$ & Final sprint length $0<k\le x$ and minimum length to break even & 2 \\
+$\alpha,\ \beta$ & Positive initial ability multipliers for $a$ and $b$ & 2 \\
+$P_a(t),\ P_b(t)$ & Production rates during active work & 2 \\
+$f,\ (\beta/\alpha)_{\mathrm{crit}}$ & Output ratio $W_b/W_a$ and ability ratio required to tie & 2 \\
+$\eta(k)$ & Ratio of average outputs per unit of active time & 2 \\
+\midrule
+$\lambda,\ r_{\mathrm{eff}}$ & Frontier discount rate $\lambda\ge0$ and net growth $r-\lambda$ & 3 \\
+$V_a,\ V_b,\ f_{\mathrm{infl}}$ & Frontier-adjusted values and their ratio $V_b/V_a$ & 3 \\
+$\mu,\ \Phi(\mu)$ & Discount relative to growth $\lambda/r$ and limiting equal-skill share & 3 \\
+$\gamma$ & Excess discount $\lambda-r$ when $\lambda>r$ & 3 \\
+\midrule
+$\tau=t-n$ & Elapsed time since enrolment in the skill model & 4 \\
+$u_a,\ u_b$ & Skill of each student during active work & 4 \\
+$g,\ \delta$ & Linear skill gain per unit of starting skill and rate of skill decay & 4 \\
+$s,\ L,\ h$ & Active time, active interval length and time remaining to the deadline & 4 \\
+$u(s),\ M,\ \lambda_L$ & Saturating skill factor, maximum extra gain and saturation rate & 4 \\
+$f_{\mathrm{dyn}},\ f_{\mathrm{sat}}$ & Output ratios under linear and saturating learning & 4 \\
+$\ell,\ U,\ B(L),\ v$ & Active time, limiting skill multiplier, weighted skill integral and time before the deadline & 4 \\
+\midrule
+$u_0,\ g$ & Initial skill and linear gain per unit of initial skill during training & 5 \\
+$\tau,\ \tau^*$ & Time of the switch from training to production and its optimum & 5 \\
+$V_c(\tau)$ & Total adjusted value for a single switch at $\tau$ & 5 \\
+$g_{\mathrm{crit}}$ & Learning threshold above which training first pays & 5 \\
+$z,\ C$ & Substitutions $z=r_{\mathrm{eff}}(x-\tau^*)$ and $C=1+r_{\mathrm{eff}}(x+1/g)$ & 5 \\
+$W_0$ & Principal real branch of the Lambert $W$ function & 5 \\
+$s,\ A_s(L),\ w(t)$ & Net rate $r_{\mathrm{eff}}$, exponential integral and value weight & 5 \\
+$a,\ b,\ \Delta$ & Skill gains per year in training and production, and their difference $a-b$ & 5 \\
+$h(t),\ H(t),\ J[h]$ & Fraction training, accumulated training and total value & 5 \\
+$Q(t),\ F(t,y),\ y$ & Remaining weight, marginal gain and a level of accumulated training & 5 \\
+$[z]_+,\ q,\ C_q$ & Positive part, relative advantage $\Delta/a$ and Lambert substitution & 5 \\
+\bottomrule
+\end{tabular*}
+\par\endgroup
+
+\end{document}
