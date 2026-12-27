@@ -74,6 +74,10 @@ The guides need only a browser. For automated checks, use Node.js with the Playw
 node verification/guide.cjs
 ```
 
+The theme checks cover light and dark system changes, saved choices, the language switch, reset and animation playback. Both chart palettes come from the same generator.
+
+主题测试涵盖系统明暗变化、记住用户选择、切换语言、重置参数和动画播放。两套配色由同一个绘图程序生成。
+
 The test opens both language editions from disk with networking disabled at widths of 375 and 1280 pixels. It checks playback, layout, language changes, the controls for upgrades, skill and mixed schedules, and numerical boundary cases. Independent calculations cover 276 upgrade scenarios, 16 skill scenarios and 10,206 four-block schedules.
 
 测试在断网状态下从本地打开两个语言版本，分别检查 375 和 1280 像素宽度下的动画、排版、语言切换、升级、学习和混合策略控件及边界情形。独立数值对照涵盖 276 种升级情形、16 种学习情形及 10,206 种四段式训练安排。

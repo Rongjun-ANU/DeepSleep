@@ -16,14 +16,29 @@
 <meta property="og:image" content="https://rongjun-anu.github.io/DeepSleep/posters/source/night-to-dawn.png">
 <meta property="og:image:alt" content="博士生伏案而睡，远处的天文台迎来日出。">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="web/style.css">
+<script src="web/theme.js"></script>
+<link rel="stylesheet" href="web/style.css?v=2">
 <script src="web/model.js" defer></script>
-<script src="web/guide.js" defer></script>
+<script src="web/guide.js?v=2" defer></script>
 </head>
 <body>
 <header>
   <a class="mark" href="#top" aria-label="DeepSleep"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="currentColor"/><path d="M5 25 Q26 25 30 9 A15 15 0 0 1 5 25" fill="#eeb883"/></svg>DeepSleep</a>
   <nav><a href="#upgrades">技术进步</a><a href="#experience">能力</a><a href="#training">训练</a><a href="paper/DeepSleep_CN.pdf">论文 ↗</a><a class="lang" href="index.html">English</a></nav>
+  <fieldset id="theme-picker" aria-label="主题" hidden>
+    <label title="Light · 浅色">
+      <input type="radio" name="theme" value="light">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>浅色</span>
+    </label>
+    <label title="Dark · 深色">
+      <input type="radio" name="theme" value="dark">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>深色</span>
+    </label>
+    <label title="System · 跟随系统">
+      <input type="radio" name="theme" value="system" checked>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></svg>跟随系统</span>
+    </label>
+  </fieldset>
 </header>
 <main id="top">
   <section class="hero">

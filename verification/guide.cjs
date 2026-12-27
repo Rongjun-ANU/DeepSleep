@@ -76,15 +76,59 @@ for (const s of [-2.45,-.5,-1e-9,0,1e-9,1,2]) for (const x of [2,4,12]) {
   }
 }
 console.log('Rolling upgrades, skill criteria, two learning slopes and fractional schedules passed.');
+
+async function checkTheme(page) {
+  const picker = page.locator('#theme-picker');
+  const choose = value => picker.locator('label:has(input[name=theme][value="'+value+'"])').click();
+  const expectTheme = async (choice, effective) => {
+    await page.locator('html[data-theme="'+effective+'"]').waitFor({timeout:3000});
+    assert.equal(await picker.locator('input[name=theme]:checked').inputValue(),choice);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
+    return page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--paper').trim());
+  };
+  const light = await expectTheme('system','light');
+  await page.emulateMedia({colorScheme:'dark'});
+  const dark = await expectTheme('system','dark');
+  assert.ok(light && dark && light !== dark, 'Page background must adapt to the theme');
+
+  // A saved manual selection must override a conflicting OS setting on reload.
+  await choose('light');
+  assert.equal(await expectTheme('light','light'),light);
+  await page.reload();
+  assert.equal(await expectTheme('light','light'),light);
+  await page.emulateMedia({colorScheme:'light'});
+  await choose('dark');
+  assert.equal(await expectTheme('dark','dark'),dark);
+  await page.reload();
+  assert.equal(await expectTheme('dark','dark'),dark);
+  const animation = page.locator('#animation');
+  await animation.evaluate(img=>img.decode());
+  assert.equal(await animation.getAttribute('src'),'web/poster-dark.png');
+  await page.locator('#play').click();
+  await animation.evaluate(img=>img.decode());
+  assert.equal(await animation.getAttribute('src'),'web/horizon-dark.gif');
+
+  await choose('system');
+  assert.equal(await expectTheme('system','light'),light);
+  await animation.evaluate(img=>img.decode());
+  assert.equal(await animation.getAttribute('src'),'web/horizon.gif');
+  await page.locator('#play').click();
+  await page.emulateMedia({colorScheme:'dark'});
+  assert.equal(await expectTheme('system','dark'),dark);
+  await page.emulateMedia({colorScheme:'light'});
+  assert.equal(await expectTheme('system','light'),light);
+}
+
 (async () => {
   const browser = await chromium.launch({executablePath:process.env.CHROME_BIN, headless:true});
   try {
     for (const file of ['index.html','index_CN.html']) for (const width of [375,1280]) {
-      const page = await browser.newPage({viewport:{width,height:900},offline:true});
+      const page = await browser.newPage({viewport:{width,height:900},offline:true,colorScheme:'light'});
       const errors = [];
       page.on('pageerror',e=>errors.push(String(e)));
       page.on('requestfailed',r=>errors.push(r.url()));
       await page.goto(pathToFileURL(path.resolve(__dirname,'..',file)).href);
+      await checkTheme(page);
       const read = id => page.locator('#'+id).innerText();
       const click = id => page.locator('#'+id).click();
       assert.equal(await read('percent'),'64.39%');
@@ -118,7 +162,9 @@ console.log('Rolling upgrades, skill criteria, two learning slopes and fractiona
         assert.equal(await read('yourValue'),score);
       }
       await page.locator('#part2').press('ArrowRight');
+      await page.locator('#theme-picker input[value=dark]').check();
       await page.locator('.lang').click();
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
       assert.equal(await page.locator('#part2').inputValue(),'1');
       assert.equal(await read('boundedLimit'),'48.74%');
       assert.match(await read('allocation'),/1\.839/);
@@ -129,6 +175,8 @@ console.log('Rolling upgrades, skill criteria, two learning slopes and fractiona
       await click('fixed');
       assert.match(await read('compare'),/79\.02%/);
       await click('reset');
+      assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+      await page.locator('#theme-picker input[value=system]').check();
       assert.equal(await read('linearShare'),'32.76%');
       assert.equal(await page.locator('#part2').inputValue(),'0');
       assert.equal(await page.locator('#boost').inputValue(),'2');

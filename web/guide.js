@@ -53,12 +53,12 @@ function drawSwitch(x, optimum) {
     svg += '<text x="'+px(n*x/4)+'" y="200" text-anchor="middle">'+n*x/4+'</text>';
   }
   for (const v of [0, optimum.gain/2, optimum.gain]) {
-    svg += '<path d="M52 '+py(v)+' H434" stroke="#bccdc7"/>'+
+    svg += '<path d="M52 '+py(v)+' H434" stroke="var(--grid)"/>'+
       '<text x="44" y="'+(py(v)+5)+'" text-anchor="end">'+v.toFixed(2)+'</text>';
   }
-  svg += '<path d="M'+path(0,x,coord)+'" stroke="#00685e" stroke-width="3" fill="none"/>'+
-    '<path d="M'+px(optimum.time)+' 29 V177" stroke="#bd452b" stroke-dasharray="4 4"/>'+
-    '<circle cx="'+px(optimum.time)+'" cy="29" r="6" fill="#bd452b"/>';
+  svg += '<path d="M'+path(0,x,coord)+'" stroke="var(--pine)" stroke-width="3" fill="none"/>'+
+    '<path d="M'+px(optimum.time)+' 29 V177" stroke="var(--clay)" stroke-dasharray="4 4"/>'+
+    '<circle cx="'+px(optimum.time)+'" cy="29" r="6" fill="var(--clay)"/>';
   byId('curve').innerHTML = svg;
 }
 function drawSkills(x, g) {
@@ -69,15 +69,15 @@ function drawSkills(x, g) {
     svg += '<text x="'+px(t)+'" y="192" text-anchor="middle">'+t+'</text>';
   }
   for (const y of [0, .4, .8]) {
-    svg += '<path d="M54 '+py(y)+' H432" stroke="#bccdc7"/>'+
+    svg += '<path d="M54 '+py(y)+' H432" stroke="var(--grid)"/>'+
       '<text x="46" y="'+(py(y)+5)+'" text-anchor="end">'+(y*100)+'%</text>';
   }
-  svg += '<path d="M'+px(x)+' 19 V168" stroke="#5b6865" stroke-dasharray="3 4"/>';
-  for (const [id,color] of [['bounded','#00685e'], ['linear','#ad3f25']]) {
+  svg += '<path d="M'+px(x)+' 19 V168" stroke="var(--cursor)" stroke-dasharray="3 4"/>';
+  for (const [id,color] of [['bounded','var(--pine)'], ['linear','var(--linear)']]) {
     const coord = t => [px(t),py(DeepSleep.skills(t,g)[id])];
     svg += '<path d="M'+path(2,40,coord)+'" stroke="'+color+'" stroke-width="3" fill="none"'+
       (id === 'linear' ? ' stroke-dasharray="8 4"' : '')+'/>'+
-      '<circle cx="'+px(x)+'" cy="'+coord(x)[1]+'" r="5" fill="'+color+'" stroke="#fffefa"/>';
+      '<circle cx="'+px(x)+'" cy="'+coord(x)[1]+'" r="5" fill="'+color+'" stroke="var(--panel)"/>';
   }
   byId('skills').innerHTML = svg;
   const skill = DeepSleep.skills(x,g);
@@ -185,10 +185,11 @@ function preset(discount,learning,years=4,work=0) {
   byId('work').value = work;
   render();
 }
-for (const slider of document.querySelectorAll('input')) slider.addEventListener('input',render);
+const sliders = document.querySelectorAll('input[type=range]');
+for (const slider of sliders) slider.addEventListener('input',render);
 byId('reset').onclick = () => {
   byId('upgrade').max = 3.75;
-  for (const input of document.querySelectorAll('input')) input.value = input.defaultValue;
+  for (const input of sliders) input.value = input.defaultValue;
   render();
 };
 byId('late').onclick = () => {
@@ -212,14 +213,22 @@ byId('balance').onclick = () => {byId('discount').value = byId('growth').value; 
 byId('early').onclick = () => {byId('discount').value = +byId('growth').value + 0.5; render();};
 byId('fast').onclick = () => preset(1.5,1);
 byId('slow').onclick = () => preset(0,0.01);
+function showAnimation() {
+  const suffix = document.documentElement.dataset.theme === 'dark' ? '-dark' : '';
+  const play = byId('play').getAttribute('aria-pressed') === 'true';
+  const src = play ? 'web/horizon'+suffix+'.gif' : 'web/poster'+suffix+'.png';
+  if (byId('animation').getAttribute('src') !== src) byId('animation').src = src;
+}
+window.addEventListener('deepsleepthemechange', showAnimation);
+showAnimation();
 byId('play').onclick = () => {
   const play = byId('play').getAttribute('aria-pressed') !== 'true';
-  byId('animation').src = play ? 'web/horizon.gif' : 'web/poster.png';
   byId('play').setAttribute('aria-pressed',String(play));
+  showAnimation();
   set('play',play ? say('Stop □','停止 □') : say('Play ▷','播放 ▷'));
 };
 const params = new URLSearchParams(location.search);
-for (const input of document.querySelectorAll('input')) {
+for (const input of sliders) {
   if (input.id === 'upgrade') input.max = +byId('years').value-.25;
   if (input.id === 'sprint') input.max = byId('years').value;
   if (params.has(input.id) && Number.isFinite(Number(params.get(input.id)))) {

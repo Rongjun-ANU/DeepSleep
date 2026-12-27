@@ -20,8 +20,8 @@ posters/README.md posters/source/poster.html posters/source/render.cjs
 posters/source/illustration.md posters/source/night-to-dawn.png
 posters/print/DeepSleep-EN.pdf posters/print/DeepSleep-ZH.pdf
 posters/print/DeepSleep-EN-600dpi.png posters/print/DeepSleep-ZH-600dpi.png
-index.html index_CN.html web/guide.js web/model.js web/style.css
-web/horizon.py web/horizon.gif web/poster.png
+index.html index_CN.html web/guide.js web/model.js web/style.css web/theme.js
+web/horizon.py web/horizon.gif web/poster.png web/horizon-dark.gif web/poster-dark.png
 paper/DeepSleep.md paper/DeepSleep_CN.md paper/DeepSleep_CN.pdf paper/build_chinese.py
 paper/phd_deep_sleep_law.pdf paper/phd_deep_sleep_law.tex paper/plot_phd_deep_sleep_law.py
 paper/figures/fig0_deepsleep_S_x.pdf paper/figures/fig0_deepsleep_S_x.png
